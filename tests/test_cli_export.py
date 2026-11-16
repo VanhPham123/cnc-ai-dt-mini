@@ -33,3 +33,31 @@ def test_export_refuses_fixture_as_real_cache(tmp_path, prepared_fixture):
         export_bundle(tmp_path/"not-real.zip", prepared=prepared_fixture)
     assert not (tmp_path/"not-real.zip").exists()
     assert not (tmp_path/"not-real.zip.partial").exists()
+
+
+def test_export_retains_interrupted_checkpoint_before_summary(tmp_path):
+    # Simulate a process stopped after atomic checkpoint, before summary write.
+    # The bytes are a software fixture, not a usable learned model.
+    run = tmp_path/"interrupted"
+    checkpoint = run/"smoke/small/last.pt"
+    checkpoint.parent.mkdir(parents=True)
+    checkpoint.write_bytes(b"SYNTHETIC CHECKPOINT CONTAINER TEST ONLY")
+    raw = run/"raw/c1/c_1_001.csv"
+    raw.parent.mkdir(parents=True)
+    raw.write_text("SYNTHETIC RAW FIXTURE - MUST NOT LEAVE RUN DIRECTORY")
+    destination = tmp_path/"resume-only.zip"
+    result = export_bundle(destination, run_dir=run)
+    assert not result["frozen_model_included"]
+    with zipfile.ZipFile(destination) as bundle:
+        assert "run/smoke/small/last.pt" in bundle.namelist()
+        assert not any("/raw/" in name for name in bundle.namelist())
+
+
+def test_export_refuses_missing_frozen_checkpoint(tmp_path, trained_fixture):
+    prepared, run = trained_fixture
+    selection = read_json(run/"selection.json")
+    (run/selection["checkpoint"]).unlink()
+    destination = tmp_path/"invalid-frozen.zip"
+    with pytest.raises(FileNotFoundError):
+        export_bundle(destination, run_dir=run)
+    assert not destination.exists()

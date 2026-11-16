@@ -67,17 +67,16 @@ class ToolTwin:
         finite(values, "Replay features")
         if not event.event_id or not event.source_hash or event.cut_id < 1:
             raise ValueError("Event thiếu định danh/provenance hoặc cut_id không hợp lệ.")
-        if event.cutter_id != self.state.cutter_id:
-            self.reset(event.cutter_id)
-        if event.event_id in self.seen:
+        new_cutter = event.cutter_id != self.state.cutter_id
+        if not new_cutter and event.event_id in self.seen:
             self._log("rejected_duplicate", {"event_id": event.event_id})
             raise ValueError("Event bị trùng.")
-        if event.cut_id != self.state.cut_id + 1:
+        if event.cut_id != (1 if new_cutter else self.state.cut_id + 1):
             self._log("rejected_order", {"event_id": event.event_id, "cut_id": event.cut_id})
             raise ValueError("Cut sai thứ tự hoặc bị thiếu; reset có chủ ý trước khi replay lại.")
-        if self.state.source_record and self.state.source_record != event.source_hash:
+        if not new_cutter and self.state.source_record and self.state.source_record != event.source_hash:
             raise ValueError("Nguồn record thay đổi giữa replay.")
-        next_history = [*self.history, values][-self.predictor.length:]
+        next_history = [*([] if new_cutter else self.history), values][-self.predictor.length:]
         estimate, inference_ms = None, None
         if len(next_history) == self.predictor.length:
             before = time.perf_counter()
@@ -85,6 +84,8 @@ class ToolTwin:
             if not np.isfinite(estimate):
                 raise ValueError("AI trả dự đoán không hữu hạn; trạng thái chưa cập nhật.")
             inference_ms = (time.perf_counter()-before)*1000
+        if new_cutter:
+            self.reset(event.cutter_id)
         self.history.append(values.copy())
         self.seen.add(event.event_id)
         self.state = TwinState(cutter_id=event.cutter_id, cut_id=event.cut_id,

@@ -1,0 +1,18 @@
+{
+  "recorded_at_utc": "2026-11-16T14:53:09.764472+00:00",
+  "scope": "Implementation and software validation complete; real PHM experiments blocked",
+  "data_downloaded": false,
+  "archive_sha256": null,
+  "real_metrics": null,
+  "training_completed": false,
+  "blocker": "Runtime restricted network policy does not yet allow filedn.eu (proxy CONNECT 403)",
+  "draft_has_file_dn_domain": true,
+  "runtime_applied": false,
+  "next_commands": [
+    "python scripts/cnc.py download",
+    "python scripts/cnc.py prepare",
+    "python scripts/cnc.py baseline",
+    "python scripts/cnc.py smoke"
+  ],
+  "do_not_run_full_before_smoke_timing": true
+}

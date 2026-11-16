@@ -1,6 +1,6 @@
 # Trạng thái dự án CNC AI-enhanced DT mini
 
-**Hiện tại: mã pipeline/UI đã triển khai và 35 kiểm thử phần mềm đạt; thí nghiệm PHM thật chưa chạy.**
+**Hiện tại: mã pipeline/UI đã triển khai và 44 kiểm thử phần mềm đạt; thí nghiệm PHM thật chưa chạy.**
 Nguồn mirror do người dùng cho phép bị proxy 403 vì runtime chưa cho phép filedn.eu.
 Đã lưu miền mới vào draft, không Publish; cần lưu thay đổi mạng trong Environment settings để tiếp tục.
 Không có baseline/LSTM/MAE/RMSE thực nghiệm để báo cáo. Fixture chỉ dùng trong tests, không xuất như mô hình PHM.
@@ -37,7 +37,7 @@ Không có baseline/LSTM/MAE/RMSE thực nghiệm để báo cáo. Fixture chỉ
 - model.py/training.py: mean/Ridge/LSTM một lớp, Dropout riêng head, Adam/MAE, validation C4, checkpoint atomic best/last và resume đến batch/permutation/RNG.
 - Chỉ load C1/C4 khi train/select; chặn C6 bằng kiểm thử. Full stage yêu cầu smoke 2 epoch đã hoàn tất cùng fingerprint; ngân sách và trial incomplete được ghi rõ.
 - evaluation.py: intent test bất biến, đóng băng model trước mở C6; metrics/predictions cùng endpoint, không clip âm; cached result kiểm hash.
-- 35 tests đạt (bản mới nhất: reports/software_tests.xml). Có tests 2 epoch và resume trên fixture tổng hợp rất nhỏ, không phải smoke PHM và không dùng thời gian đó để dự toán PHM.
+- 44 tests đạt (bản mới nhất: reports/software_tests.xml). Có tests 2 epoch và resume trên fixture tổng hợp rất nhỏ, không phải smoke PHM và không dùng thời gian đó để dự toán PHM.
 - Phát hiện roundoff CPU float32 ngay giữa hai lượt khởi tạo chạy cùng seed: delta tham số tối đa khoảng 3.28e-7 trên fixture khi điều tra; RNG tiếp tục trùng. Resume được kiểm trong tolerance 1e-6, không hứa bit-for-bit mọi backend.
 
 ## M5 — replay/UI đã kiểm thử
@@ -54,4 +54,13 @@ Không có baseline/LSTM/MAE/RMSE thực nghiệm để báo cáo. Fixture chỉ
 - scripts/cnc.py export: ZIP source và artifact hợp lệ nếu có, CRC/SHA256, không raw/.venv/secrets; không tự tạo model khi thiếu dữ liệu.
 - Lệnh kiểm thử: OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 MPLCONFIGDIR=/tmp/cnc-mpl .venv/bin/python -m pytest -q --junitxml=reports/software_tests.xml.
 - Không raw data, checkpoint, mô hình hoặc .venv nào được stage vào Git.
-- Push milestone M0 đã thành công trên feature/cnc-replay; các milestone triển khai tiếp theo sẽ ghi kết quả push sau khi thực hiện.
+- Push M0 (0acf3e2) và milestone triển khai (d735212) đã thành công trên feature/cnc-replay. Các sửa chữa qua rà soát độc lập được lưu ở commit tiếp theo; trạng thái push sẽ xác minh bằng remote SHA.
+
+## Rà soát độc lập trước thí nghiệm thật
+- last.pt giữ best_snapshot (weights/epoch/score) trong cùng atomic write; resume phục hồi best.pt ngay cả khi crash giữa hai lần ghi.
+- Inference/cached result kiểm hash mã và phiên bản, intent–selection, SHA256 predictions; report/export không dùng kết quả cũ hoặc bị thay đổi.
+- Lệnh baseline fit C1, kiểm C4 trước smoke; không đọc C6 hoặc fit lại baseline sau full.
+- Dataset/target không hỗ trợ bị từ chối. Fingerprint nội dung bỏ timestamp để re-prepare raw byte-identical vẫn phục hồi được; metadata thời điểm vẫn được lưu.
+- Export dùng whitelist artifact, loại raw dưới run_dir, xác minh checkpoint trước khi báo frozen; vẫn giữ checkpoint interrupted cho resume.
+- Event sai thứ tự từ cutter mới không làm mất state/history/run_id dao hiện tại.
+- Kiểm chứng độc lập native browser bằng fixture: Play tự động, Pause, từng cut, Reset đạt, không lỗi JS; ảnh có cảnh báo tổng hợp nằm ngoài Git tại /workspace/scratch/cnc-ui-review.

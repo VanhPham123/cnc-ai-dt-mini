@@ -24,6 +24,27 @@ def metrics(reference, predicted):
             "negative_predictions": int(np.sum(predicted < 0))}
 
 
+def verified_evaluation(run_dir):
+    """Verify frozen inference contract and result bindings without re-opening test."""
+    run_dir = Path(run_dir)
+    selection = read_json(run_dir/"selection.json")
+    fixture = selection["dataset_kind"] == "synthetic_fixture"
+    frozen_predictor(run_dir, fixture=fixture)
+    directory = run_dir/"evaluation"
+    expected = {"selection_sha256": sha256(run_dir/"selection.json"),
+                "dataset_fingerprint": selection["dataset_fingerprint"],
+                "split": "test", "cutter_id": "c6"}
+    if read_json(directory/"intent.json") != expected:
+        raise ValueError("Đã mở test cho model/data khác; từ chối dùng kết quả test lại.")
+    result = read_json(directory/"metrics.json")
+    if (result["dataset_kind"] != selection["dataset_kind"] or
+            result.get("dataset_fingerprint") != selection["dataset_fingerprint"] or
+            result["scientific_result"] != (not fixture) or
+            sha256(directory/"predictions.csv") != result["predictions_sha256"]):
+        raise ValueError("Result/predictions artifact không khớp bản đã đóng băng.")
+    return result
+
+
 def evaluate(prepared, run_dir, *, fixture=False):
     run_dir = Path(run_dir)
     manifest = prepared_manifest(prepared, fixture=fixture)
@@ -41,10 +62,7 @@ def evaluate(prepared, run_dir, *, fixture=False):
         if read_json(directory/"intent.json") != intent:
             raise ValueError("Đã mở test cho model/data khác; từ chối test lại để chọn mô hình.")
         if (directory/"metrics.json").exists():
-            cached = read_json(directory/"metrics.json")
-            if sha256(directory/"predictions.csv") != cached["predictions_sha256"]:
-                raise ValueError("Predictions artifact đã đổi; không chấp nhận kết quả cached.")
-            return cached
+            return verified_evaluation(run_dir)
     else:
         write_json(directory/"intent.json", intent)
     record = load_record(prepared, "c6", manifest)
@@ -69,6 +87,7 @@ def evaluate(prepared, run_dir, *, fixture=False):
     frame = pd.DataFrame(rows)
     frame.to_csv(directory/"predictions.csv", index=False)
     result = {"dataset_kind": manifest["dataset_kind"], "scientific_result": not fixture,
+              "dataset_fingerprint": manifest["fingerprint"],
               "units": "um", "split": "test", "cutter_id": "c6", "models": scores,
               "selected_before_test": selection["selected_id"], "evaluated_at": now(),
               "predictions_sha256": sha256(directory/"predictions.csv"),

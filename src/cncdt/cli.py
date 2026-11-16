@@ -18,7 +18,7 @@ from .data import (UA, discover, download, import_bundle, load_record, prepare,
 from .evaluation import evaluate, metrics
 from .model import frozen_predictor
 from .report import export_bundle, render_report
-from .training import train_stage
+from .training import fit_baselines, train_stage
 from .twin import ToolTwin, replay_events
 
 
@@ -96,11 +96,11 @@ def parser():
     prep.add_argument("--raw-root", default="data/raw")
     prep.add_argument("--provenance", default="data/provenance.json")
     prep.add_argument("--output", default="data/derived")
-    for name in ("smoke", "train", "evaluate", "replay"):
+    for name in ("baseline", "smoke", "train", "evaluate", "replay"):
         cmd = sub.add_parser(name)
         cmd.add_argument("--prepared", default="data/derived")
         cmd.add_argument("--run-dir", default="artifacts/phm2010")
-        if name in ("smoke", "train"):
+        if name in ("baseline", "smoke", "train"):
             cmd.add_argument("--config", default="configs/mini.json")
             cmd.add_argument("--resume", action="store_true")
         if name == "replay":
@@ -131,6 +131,8 @@ def main(argv=None):
                                    expected_size=sources["expected_bytes"])
         elif args.command == "prepare":
             result = prepare(args.raw_root, args.provenance, args.output)
+        elif args.command == "baseline":
+            result = fit_baselines(args.prepared, args.run_dir, config(args.config))
         elif args.command in ("smoke", "train"):
             result = train_stage(args.prepared, args.run_dir, config(args.config),
                                  stage="smoke" if args.command == "smoke" else "full",

@@ -10,7 +10,8 @@ import numpy as np
 import torch
 from sklearn.linear_model import Ridge
 
-from .common import FEATURE_VERSION, SPLIT, fingerprint, now, read_json, sha256, write_json
+from .common import (FEATURE_VERSION, SPLIT, fingerprint, implementation_fingerprint,
+                     now, read_json, sha256, write_json)
 from .data import load_record, prepared_manifest
 from .features import fit_scaler, transform, windows
 from .model import WearLSTM, load_checkpoint
@@ -67,6 +68,7 @@ def train_trial(train, validation, scaler, candidate, cfg, contract, directory, 
     progress = {"epoch": 0, "cursor": 0, "permutation": None, "epoch_loss": 0.,
                 "seen": 0, "best_val": None, "bad_epochs": 0, "history": [],
                 "elapsed_seconds": 0.}
+    best_snapshot = None
     if resume:
         if not last.exists():
             raise FileNotFoundError("Không có last.pt để resume.")
@@ -76,6 +78,10 @@ def train_trial(train, validation, scaler, candidate, cfg, contract, directory, 
         model.load_state_dict(saved["model"])
         optimizer.load_state_dict(saved["optimizer"])
         progress = saved["progress"]
+        best_snapshot = saved.get("best_snapshot")
+        if progress["best_val"] is not None and (best_snapshot is None or
+                best_snapshot["validation_mae_um"] != progress["best_val"]):
+            raise ValueError("Checkpoint thiếu best weights/score nhất quán; từ chối resume.")
         restore_rng(saved["rng"])
     already_elapsed = progress["elapsed_seconds"]
     start = time.monotonic()
@@ -87,10 +93,22 @@ def train_trial(train, validation, scaler, candidate, cfg, contract, directory, 
         progress["elapsed_seconds"] = elapsed()
         atomic_checkpoint(path, {"contract": contract, "scaler": scaler,
                                  "model": model.state_dict(), "optimizer": optimizer.state_dict(),
-                                 "rng": rng_state(), "progress": progress})
+                                 "rng": rng_state(), "progress": progress,
+                                 "best_snapshot": best_snapshot})
+
+    def save_best():
+        if best_snapshot is not None:
+            atomic_checkpoint(best, {"contract": contract, "scaler": scaler,
+                                    "model": best_snapshot["model"],
+                                    "best_epoch": best_snapshot["epoch"],
+                                    "validation_mae_um": best_snapshot["validation_mae_um"]})
 
     if not resume:
         save(last)
+    else:
+        # last.pt is the atomic source of truth, including after a crash
+        # between the separate last.pt and best.pt writes.
+        save_best()
     status = "complete"
     while progress["epoch"] < epochs and progress["bad_epochs"] < cfg["patience"]:
         if stop_after_epochs is not None and progress["epoch"] >= stop_after_epochs:
@@ -134,18 +152,60 @@ def train_trial(train, validation, scaler, candidate, cfg, contract, directory, 
         improved = progress["best_val"] is None or val_mae < progress["best_val"]
         if improved:
             progress["best_val"], progress["bad_epochs"] = val_mae, 0
+            best_snapshot = {"model": {key: value.detach().clone()
+                                      for key, value in model.state_dict().items()},
+                             "epoch": progress["epoch"], "validation_mae_um": val_mae}
         else:
             progress["bad_epochs"] += 1
         progress["permutation"], progress["cursor"] = None, 0
         save(last)
         if improved:
-            save(best)
+            save_best()
         write_json(directory / "history.json", progress["history"])
     result = {"status": status, "candidate_id": candidate["id"],
               "epochs_completed": progress["epoch"], "best_validation_mae_um": progress["best_val"],
               "elapsed_seconds": elapsed(), "history": progress["history"],
               "stopped_early": progress["bad_epochs"] >= cfg["patience"]}
     write_json(directory / "status.json", result)
+    return result
+
+
+def fit_baselines(prepared, run_dir, cfg, *, fixture=False):
+    """C1 fit, C4 pipeline check BEFORE LSTM smoke; never read C6."""
+    from .evaluation import metrics
+    run_dir = Path(run_dir)
+    manifest = prepared_manifest(prepared, fixture=fixture)
+    contract = {"dataset_fingerprint": manifest["fingerprint"], "config_fingerprint": fingerprint(cfg),
+                "implementation_sha256": implementation_fingerprint(), "split": SPLIT}
+    if (run_dir/"baseline_summary.json").exists():
+        existing = read_json(run_dir/"baseline_summary.json")
+        if (existing["contract"] != contract or
+                sha256(run_dir/"baselines.json") != existing["baselines_sha256"] or
+                sha256(run_dir/"scaler.json") != existing["scaler_sha256"]):
+            raise ValueError("Baseline/scaler/protocol đã đổi; chọn run mới.")
+        return existing
+    if (run_dir/"selection.json").exists():
+        raise FileExistsError("Không fit baseline sau khi model đã đóng băng.")
+    train = load_record(prepared, "c1", manifest)
+    validation = load_record(prepared, "c4", manifest)
+    scaler = fit_scaler(train["X"], ["c1"])
+    begin = cfg["sequence_length"]-1
+    ridge = Ridge(alpha=1.0).fit(transform(train["X"], scaler)[begin:], train["y"][begin:])
+    baseline = {"constant": float(np.mean(train["y"][begin:])),
+                "ridge_coef": ridge.coef_.tolist(), "ridge_intercept": float(ridge.intercept_),
+                "fit_cutters": ["c1"], "eligible_from_cut": cfg["sequence_length"], "ridge_alpha": 1.0}
+    write_json(run_dir/"baselines.json", baseline)
+    write_json(run_dir/"scaler.json", scaler)
+    val_x, val_y = transform(validation["X"], scaler)[begin:], validation["y"][begin:]
+    scores = {"constant": metrics(val_y, np.full(len(val_y), baseline["constant"])),
+              "ridge": metrics(val_y, ridge.predict(val_x))}
+    result = {"status": "complete", "contract": contract, "dataset_kind": manifest["dataset_kind"],
+              "purpose": "C1-fit/C4-validation pipeline check before LSTM; not final test",
+              "scientific_result": False, "validation_models": scores,
+              "n_train_endpoints": len(train["y"])-begin, "recorded_at": now(),
+              "baselines_sha256": sha256(run_dir/"baselines.json"),
+              "scaler_sha256": sha256(run_dir/"scaler.json")}
+    write_json(run_dir/"baseline_summary.json", result)
     return result
 
 
@@ -162,10 +222,15 @@ def train_stage(prepared, run_dir, cfg, *, stage="smoke", resume=False, fixture=
                 "config_fingerprint": fingerprint(cfg), "stage": stage, "seed": cfg["seed"],
                 "learning_rate": cfg["learning_rate"], "loss": cfg["loss"],
                 "patience": cfg["patience"], "dataset_kind": manifest["dataset_kind"]}
-    contract["implementation_sha256"] = fingerprint({
-        name: sha256(Path(__file__).with_name(name))
-        for name in ("training.py", "model.py", "features.py")
-    })
+    contract["implementation_sha256"] = implementation_fingerprint()
+    baseline_summary = read_json(run_dir/"baseline_summary.json")
+    expected_baseline = {"dataset_fingerprint": manifest["fingerprint"],
+                         "config_fingerprint": fingerprint(cfg),
+                         "implementation_sha256": implementation_fingerprint(), "split": SPLIT}
+    if (baseline_summary["status"] != "complete" or baseline_summary["contract"] != expected_baseline
+            or sha256(run_dir/"baselines.json") != baseline_summary["baselines_sha256"]
+            or sha256(run_dir/"scaler.json") != baseline_summary["scaler_sha256"]):
+        raise ValueError("Cần baseline C1/C4 đã kiểm tra trước smoke/full.")
     if stage not in ("smoke", "full"):
         raise ValueError("Stage phải là smoke hoặc full.")
     if stage == "full":
@@ -216,14 +281,7 @@ def train_stage(prepared, run_dir, cfg, *, stage="smoke", resume=False, fixture=
         summary["projection_note"] = "Dự toán từ smoke cùng dữ liệu, không phải cam kết; checkpoint từng epoch/budget."
     write_json(run_dir / (stage + "_summary.json"), summary)
     if stage == "full" and complete:
-        # Baselines use the same eligible cut endpoints as LSTM (warmup excluded).
-        begin = cfg["sequence_length"] - 1
-        ridge = Ridge(alpha=1.0).fit(transform(train["X"], scaler)[begin:], train["y"][begin:])
-        baseline = {"constant": float(np.mean(train["y"][begin:])),
-                    "ridge_coef": ridge.coef_.tolist(), "ridge_intercept": float(ridge.intercept_),
-                    "fit_cutters": ["c1"], "eligible_from_cut": cfg["sequence_length"],
-                    "ridge_alpha": 1.0}
-        write_json(run_dir / "baselines.json", baseline)
+        # Reuse the train-only baselines frozen BEFORE LSTM smoke.
         best = min(results, key=lambda x: x["best_validation_mae_um"])
         checkpoint = Path("full") / best["candidate_id"] / "best.pt"
         selection = {"selected_id": best["candidate_id"], "selected_by": "C4 validation MAE only",

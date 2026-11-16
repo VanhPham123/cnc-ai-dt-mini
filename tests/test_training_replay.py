@@ -11,7 +11,7 @@ from cncdt.data import load_record, prepared_manifest
 from cncdt.evaluation import evaluate, metrics
 from cncdt.features import fit_scaler
 from cncdt.model import frozen_predictor, load_checkpoint
-from cncdt.training import train_stage, train_trial
+from cncdt.training import fit_baselines, train_stage, train_trial
 from cncdt.twin import Event, ToolTwin, replay_events
 
 
@@ -88,6 +88,7 @@ def test_training_never_loads_test_and_requires_smoke(tmp_path, prepared_fixture
     run = tmp_path/"no-test-peek"
     with pytest.raises(FileNotFoundError):
         train_stage(prepared_fixture, run, cfg, stage="full", fixture=True)
+    fit_baselines(prepared_fixture, run, cfg, fixture=True)
     smoke = train_stage(prepared_fixture, run, cfg, fixture=True)
     assert smoke["purpose"] == "technical_smoke_only"
     assert smoke["trials"][0]["epochs_completed"] == 2
@@ -190,3 +191,56 @@ def test_twin_rejects_duplicate_missing_and_changed_source(tmp_path):
 def test_missing_real_data_fails_clearly(tmp_path, cfg):
     with pytest.raises(FileNotFoundError, match="Chưa có dữ liệu"):
         train_stage(tmp_path/"absent", tmp_path/"run", cfg)
+
+
+def test_crash_between_last_and_best_is_recovered(tmp_path, prepared_fixture, cfg, monkeypatch):
+    import cncdt.training as module
+    train, val, scaler, contract = trial_inputs(prepared_fixture)
+    directory = tmp_path/"crashed"
+    original = module.atomic_checkpoint
+
+    def fail_best(path, state):
+        if path.name == "best.pt":
+            raise RuntimeError("SIMULATED PROCESS STOP BETWEEN ATOMIC WRITES")
+        original(path, state)
+    monkeypatch.setattr(module, "atomic_checkpoint", fail_best)
+    with pytest.raises(RuntimeError, match="SIMULATED"):
+        train_trial(train, val, scaler, cfg["configs"][0], cfg, contract,
+                    directory, epochs=1, budget_seconds=60)
+    saved = load_checkpoint(directory/"last.pt")
+    assert saved["best_snapshot"]["epoch"] == 1
+    monkeypatch.setattr(module, "atomic_checkpoint", original)
+    # No extra epoch is available to accidentally repair the missing best.
+    train_trial(train, val, scaler, cfg["configs"][0], cfg, contract,
+                directory, epochs=1, budget_seconds=60, resume=True)
+    best = load_checkpoint(directory/"best.pt")
+    assert best["validation_mae_um"] == saved["progress"]["best_val"]
+    assert best["best_epoch"] == saved["best_snapshot"]["epoch"]
+    for key in best["model"]:
+        torch.testing.assert_close(best["model"][key], saved["best_snapshot"]["model"][key], rtol=0, atol=0)
+
+
+def test_frozen_inference_and_cache_refuse_code_or_version_change(trained_fixture, monkeypatch):
+    import cncdt.model as module
+    prepared, run = trained_fixture
+    evaluate(prepared, run, fixture=True)
+    original = module.implementation_fingerprint
+    monkeypatch.setattr(module, "implementation_fingerprint", lambda: "changed-code")
+    with pytest.raises(ValueError, match="Mã"):
+        frozen_predictor(run, fixture=True)
+    with pytest.raises(ValueError, match="Mã"):
+        evaluate(prepared, run, fixture=True)
+    monkeypatch.setattr(module, "implementation_fingerprint", original)
+    monkeypatch.setattr(module.np, "__version__", "different-version")
+    with pytest.raises(ValueError, match="Phiên bản"):
+        frozen_predictor(run, fixture=True)
+
+
+def test_rejected_new_cutter_preserves_old_state():
+    twin = ToolTwin(StubPredictor(), "c6")
+    twin.process(Event("old", "c6", 1, "old-source", np.zeros(49)))
+    old_run, old_history, old_state = twin.run_id, list(twin.history), twin.state
+    with pytest.raises(ValueError, match="thứ tự"):
+        twin.process(Event("bad-new", "c1", 5, "new-source", np.ones(49)))
+    assert twin.run_id == old_run and twin.state is old_state
+    np.testing.assert_array_equal(twin.history, old_history)

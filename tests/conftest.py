@@ -53,8 +53,9 @@ def prepared_fixture(tmp_path, raw_fixture):
 
 @pytest.fixture
 def trained_fixture(tmp_path, prepared_fixture, cfg):
-    from cncdt.training import train_stage
+    from cncdt.training import fit_baselines, train_stage
     run = tmp_path/"fixture-run"
+    fit_baselines(prepared_fixture, run, cfg, fixture=True)
     assert train_stage(prepared_fixture, run, cfg, fixture=True)["status"] == "complete"
     assert train_stage(prepared_fixture, run, cfg, stage="full", fixture=True)["status"] == "complete"
     return prepared_fixture, run

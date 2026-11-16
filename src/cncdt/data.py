@@ -24,6 +24,18 @@ RECORDS = ("c1", "c4", "c6")
 SIGNAL = re.compile(r"c_?([146])_(\d+)\.csv$", re.IGNORECASE)
 
 
+def data_fingerprint(manifest):
+    # Retrieval/preparation timestamps remain in provenance, but do not change
+    # the identity of byte-identical data restored/re-prepared in another task.
+    stable = {key: value for key, value in manifest.items()
+              if key not in ("created_at", "fingerprint", "records")}
+    stable["records"] = {
+        record: {key: value for key, value in origin.items() if key != "retrieved_at"}
+        for record, origin in manifest["records"].items()
+    }
+    return fingerprint(stable)
+
+
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -333,7 +345,7 @@ def prepare(raw_root, provenance_path, output, *, fixture=False):
                     "sample_rate_hz": 50000, "channels": list(CHANNELS),
                     "target": "mean(flute_1,flute_2,flute_3); no unit multiplication",
                     "records": records}
-        manifest["fingerprint"] = fingerprint(manifest)
+        manifest["fingerprint"] = data_fingerprint(manifest)
         pd.DataFrame(audits).to_csv(output / "audit.csv", index=False)
         # Written last: a partial extraction/cache must never appear ready.
         write_json(output / "feature_manifest.json", manifest)
@@ -350,7 +362,7 @@ def prepared_manifest(directory, *, fixture=False):
         raise FileNotFoundError(f"Chưa có dữ liệu đã audit: {path}. Chạy download/import rồi prepare.")
     manifest = read_json(path)
     expected = manifest.pop("fingerprint")
-    if fingerprint(manifest) != expected:
+    if data_fingerprint(manifest) != expected:
         raise ValueError("Feature manifest bị thay đổi.")
     manifest["fingerprint"] = expected
     if manifest["dataset_kind"] != ("synthetic_fixture" if fixture else "PHM2010"):

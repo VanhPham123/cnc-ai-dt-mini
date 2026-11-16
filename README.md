@@ -67,7 +67,10 @@ Scaler chỉ fit C1. Cửa sổ 10 cut cùng dao kết thúc tại cut cần d�
 
 ## Smoke trước, lượt dài sau
 
+Đối chứng trước LSTM: fit mean/Ridge bằng C1, kiểm pipeline trên C4, chưa đọc C6.
+
 ```bash
+python scripts/cnc.py baseline --run-dir artifacts/phm2010
 python scripts/cnc.py smoke --run-dir artifacts/phm2010
 # Đọc smoke_summary.json: thời gian epoch thật và dự toán.
 python scripts/cnc.py train --run-dir artifacts/phm2010

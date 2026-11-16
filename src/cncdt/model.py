@@ -7,7 +7,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from .common import finite, read_json, sha256
+from .common import finite, implementation_fingerprint, read_json, sha256
 from .features import transform
 
 
@@ -65,6 +65,10 @@ def frozen_predictor(run_dir, model_id="lstm", *, fixture=False):
     if sha256(path) != selection["checkpoint_sha256"]:
         raise ValueError("Checkpoint khác bản đã đóng băng trước test.")
     checkpoint = load_checkpoint(path)
+    if checkpoint["contract"].get("implementation_sha256") != implementation_fingerprint():
+        raise ValueError("Mã inference/training đã đổi sau đóng băng; từ chối dùng model/cache cũ.")
+    if checkpoint["contract"].get("versions") != {"torch": str(torch.__version__), "numpy": str(np.__version__)}:
+        raise ValueError("Phiên bản thư viện khác checkpoint đã đóng băng.")
     if checkpoint["contract"]["dataset_fingerprint"] != selection["dataset_fingerprint"]:
         raise ValueError("Checkpoint không cùng dữ liệu đã đóng băng.")
     if model_id not in ("lstm", "constant", "ridge"):

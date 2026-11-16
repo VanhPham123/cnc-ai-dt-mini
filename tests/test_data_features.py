@@ -181,3 +181,23 @@ def test_download_rejects_html_and_unsafe_resume(tmp_path, monkeypatch):
     (tmp_path/"bad.zip.part").write_bytes(b"old")
     with pytest.raises(ValueError, match="Partial"):
         download("https://mirror.example/archive.zip", tmp_path/"bad.zip")
+
+
+def test_reprepare_identical_data_has_stable_identity(tmp_path, raw_fixture):
+    raw, source = raw_fixture
+    first = prepare(raw, source, tmp_path/"one", fixture=True)
+    provenance = read_json(source)
+    for origin in provenance["records"].values():
+        origin["retrieved_at"] = "different retrieval bookkeeping only"
+    write_json(source, provenance)
+    second = prepare(raw, source, tmp_path/"two", fixture=True)
+    assert first["fingerprint"] == second["fingerprint"]
+
+
+@pytest.mark.parametrize("field,value", [("dataset", "other"), ("target", "max_flute_wear")])
+def test_config_rejects_silent_dataset_or_target_change(tmp_path, cfg, field, value):
+    cfg[field] = value
+    path = tmp_path/"changed.json"
+    write_json(path, cfg)
+    with pytest.raises(ValueError, match="Dataset/target"):
+        config(path)

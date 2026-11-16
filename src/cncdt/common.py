@@ -33,6 +33,11 @@ def fingerprint(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, allow_nan=False).encode()).hexdigest()
 
 
+def implementation_fingerprint():
+    return fingerprint({name: sha256(Path(__file__).with_name(name)) for name in
+                        ("common.py", "training.py", "model.py", "features.py")})
+
+
 def read_json(path):
     return json.loads(Path(path).read_text())
 
@@ -47,6 +52,9 @@ def write_json(path, value):
 
 def config(path):
     value = read_json(path)
+    if (value.get("dataset") != "PHM2010" or
+            value.get("target") != "mean_flute_wear_um_after_schema_verification"):
+        raise ValueError("Dataset/target không được hỗ trợ; cần xác minh thay đổi phương pháp trước.")
     if value["split"] != SPLIT:
         raise ValueError("Split phải giữ nguyên: train C1 / validation C4 / test C6.")
     if value["device"] != "cpu" or value["augmentation"]:

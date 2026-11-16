@@ -71,6 +71,7 @@ except (ValueError, FileNotFoundError, KeyError, OSError) as error:
     st.code("""source .venv/bin/activate
 python scripts/cnc.py download
 python scripts/cnc.py prepare
+python scripts/cnc.py baseline
 python scripts/cnc.py smoke
 # Xem thời gian smoke và dự toán trước lượt đầy đủ
 python scripts/cnc.py train

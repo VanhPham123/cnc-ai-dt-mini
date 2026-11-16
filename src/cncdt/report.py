@@ -14,7 +14,11 @@ def render_report(output, run_dir=None, *, source_report="reports/source_access.
     output = Path(output)
     source = read_json(source_report) if Path(source_report).exists() else {}
     result_path = Path(run_dir)/"evaluation/metrics.json" if run_dir else None
-    result = read_json(result_path) if result_path and result_path.exists() else None
+    if result_path and result_path.exists():
+        from .evaluation import verified_evaluation
+        result = verified_evaluation(run_dir)
+    else:
+        result = None
     real = bool(result and result["scientific_result"])
     title = "Nguyên mẫu AI-enhanced Digital Twin giám sát mòn dao"
     status = "Đã có kết quả PHM được kiểm tra" if real else "Chưa có kết quả thực nghiệm PHM"
@@ -98,12 +102,28 @@ Bài Springer S1 là tham khảo phương pháp, dùng thí nghiệm khác; khô
     return output
 
 
+def allowed_run_artifact(relative):
+    parts = relative.parts
+    if len(parts) == 1:
+        return parts[0] in {"scaler.json", "baselines.json", "selection.json", "baseline_summary.json",
+                            "smoke_summary.json", "full_summary.json", "replay.csv", "replay.metrics.json"}
+    if len(parts) == 3 and parts[0] in ("smoke", "full"):
+        return parts[2] in {"last.pt", "best.pt", "status.json", "history.json"}
+    if len(parts) == 2 and parts[0] == "evaluation":
+        return parts[1] in {"intent.json", "metrics.json", "predictions.csv"}
+    if len(parts) == 2 and parts[0] == "replay_logs":
+        import re
+        return re.fullmatch(r"[0-9a-f-]{36}\.jsonl", parts[1]) is not None
+    return False
+
+
 def _write_bundle(destination, run_dir=None, prepared=None):
     destination = Path(destination).resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
     root = Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
     included = []
+    frozen_verified = False
     with zipfile.ZipFile(destination, "w", compression=zipfile.ZIP_DEFLATED) as bundle:
         for relative in tracked:
             if relative and (root/relative).is_file():
@@ -117,16 +137,31 @@ def _write_bundle(destination, run_dir=None, prepared=None):
                                   (Path(prepared) if prepared else None, "prepared")):
             if directory and directory.exists():
                 if prefix == "prepared":
-                    from .data import prepared_manifest
-                    prepared_manifest(directory)
-                elif not any((directory/name).exists() for name in (
-                        "selection.json", "smoke_summary.json", "full_summary.json")):
+                    from .data import load_record, prepared_manifest
+                    manifest = prepared_manifest(directory)
+                    for record in ("c1", "c4", "c6"):
+                        load_record(directory, record, manifest)
+                elif not (any((directory/name).exists() for name in (
+                        "selection.json", "smoke_summary.json", "full_summary.json"))
+                        or any(directory.glob("smoke/*/last.pt"))
+                        or any(directory.glob("full/*/last.pt"))):
                     # Only recognized experiment directories, not arbitrary raw folders.
                     continue
+                elif (directory/"selection.json").exists():
+                    from .model import frozen_predictor
+                    selection = read_json(directory/"selection.json")
+                    frozen_predictor(directory, fixture=selection["dataset_kind"] == "synthetic_fixture")
+                    frozen_verified = True
+                    if (directory/"evaluation/metrics.json").exists():
+                        from .evaluation import verified_evaluation
+                        verified_evaluation(directory)
                 for path in sorted(directory.rglob("*")):
+                    relative = path.relative_to(directory)
+                    if prefix == "run" and not allowed_run_artifact(relative):
+                        continue
                     if path.is_symlink():
                         raise ValueError("Không xuất symlink trỏ tới artifact ngoài thư mục.")
-                    if prefix == "prepared" and path.name not in {
+                    if prefix == "prepared" and relative.as_posix() not in {
                             "feature_manifest.json", "audit.csv", "c1.npz", "c4.npz", "c6.npz"}:
                         continue
                     if path.is_file() and path.suffix in (".json", ".jsonl", ".pt", ".npz", ".csv", ".png"):
@@ -137,7 +172,7 @@ def _write_bundle(destination, run_dir=None, prepared=None):
             raise ValueError("Export ZIP không qua kiểm tra CRC/nội dung.")
     result = {"path": str(destination), "sha256": sha256(destination),
               "entries": len(included), "raw_data_included": False, "created_at": now(),
-              "frozen_model_included": bool(run_dir and (Path(run_dir)/"selection.json").exists()),
+              "frozen_model_included": frozen_verified, "included_files": included,
               "notice": "Partial/smoke checkpoints, if included, are for resume only, not final experimental results."}
     return result
 

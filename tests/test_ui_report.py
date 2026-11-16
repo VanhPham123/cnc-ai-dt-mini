@@ -57,3 +57,14 @@ def test_report_never_presents_fixture_metrics_as_real(tmp_path, trained_fixture
     assert "Chưa có kết quả thực nghiệm PHM" in text
     assert "<table>" not in text
     assert "Không kết nối hoặc điều khiển máy CNC thật" in text
+
+
+def test_report_refuses_stale_prediction_artifact(tmp_path, trained_fixture):
+    import pytest
+    prepared, run = trained_fixture
+    evaluate(prepared, run, fixture=True)
+    with (run/"evaluation/predictions.csv").open("a") as stream:
+        stream.write("tampered result")
+    with pytest.raises(ValueError, match="artifact"):
+        render_report(tmp_path/"must-not-render.html", run)
+    assert not (tmp_path/"must-not-render.html").exists()
