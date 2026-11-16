@@ -1,6 +1,6 @@
 {
-  "checked_at": "2026-11-16T09:53:03.220846+00:00",
-  "status": "blocked",
+  "checked_at": "2026-11-16T15:27:10.660763+00:00",
+  "status": "downloaded_and_extracted",
   "source_kind": "user_authorized_mirror",
   "original_publisher": "PHM Society",
   "original_entry": "https://phmsociety.org/phm_competition/2010-phm-society-conference-data-challenge/",
@@ -14,7 +14,7 @@
   "redistribution": "Do not redistribute raw data. Keep the original PHM Society citation.",
   "official_source": {
     "source_page": "https://phmsociety.org/phm_competition/2010-phm-society-conference-data-challenge/",
-    "retrieved_at": "2026-11-16T09:53:04.267054+00:00",
+    "retrieved_at": "2026-11-16T15:27:12.137872+00:00",
     "source_page_sha256": "d8141c138b987f53384440caf26945ccd82544355d8e5812f2e96d5ac7249fab",
     "links": {
       "c1": "http://cdn.teamholistic.net/phmconference.org/c1.zip",
@@ -35,6 +35,11 @@
     "license_notes": "Trang công bố dữ liệu cho data challenge; chưa tìm thấy giấy phép tái phân phối mở. Không phân phối raw data."
   },
   "mirror_metadata_sha256": "b251c1a72a91439fced12e3de6e1da6b85a482e3db67ad0add0d90a4619f6717",
-  "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden>",
-  "summary": "Nguồn PHM gốc công bố link CDN đang trả HTML đỗ tên miền. Mirror được người dùng cho phép chưa tải/kiểm tra thành công: <urlopen error Tunnel connection failed: 403 Forbidden>"
+  "archive_sha256": "6f0c7118770c73685861ecf6551baa07db5336f5d5c37f4d60083828f41d823a",
+  "records": {
+    "c1": 316,
+    "c4": 316,
+    "c6": 316
+  },
+  "summary": "Đã tải mirror được người dùng cho phép; MD5/ZIP đã kiểm tra, SHA256 tự tính. Cần chạy prepare để audit schema và features."
 }

@@ -1,0 +1,117 @@
+{
+  "commands": [
+    {
+      "stage": "baseline",
+      "command": ".venv/bin/python -u scripts/cnc.py baseline",
+      "exit_code": 0,
+      "wall_seconds": 3.2384838489999765,
+      "log": "artifacts/logs/phm-baseline.log"
+    },
+    {
+      "stage": "smoke",
+      "command": ".venv/bin/python -u scripts/cnc.py smoke",
+      "exit_code": 0,
+      "wall_seconds": 4.381781727999851,
+      "log": "artifacts/logs/phm-smoke.log"
+    }
+  ],
+  "peak_child_rss_kib_max_across_commands": 390440,
+  "baseline": {
+    "status": "complete",
+    "contract": {
+      "dataset_fingerprint": "2cc61993f08ff092f2a70494dc816b121a20b15c00d8c479e3ecccaeb9aa80c1",
+      "config_fingerprint": "e935bf62fb887d505d99684fede67227f40fbc424e4f25e565f38d01712f1670",
+      "implementation_sha256": "16b7917aed5e1654d20bebb861ec412223a595b9e65d693f12fa257fa2787e2d",
+      "split": {
+        "train": [
+          "c1"
+        ],
+        "validation": [
+          "c4"
+        ],
+        "test": [
+          "c6"
+        ]
+      }
+    },
+    "dataset_kind": "PHM2010",
+    "purpose": "C1-fit/C4-validation pipeline check before LSTM; not final test",
+    "scientific_result": false,
+    "validation_models": {
+      "constant": {
+        "n_samples": 306,
+        "mae_um": 30.653973162180566,
+        "rmse_um": 37.16962355483819,
+        "negative_predictions": 0
+      },
+      "ridge": {
+        "n_samples": 306,
+        "mae_um": 13.051500108479381,
+        "rmse_um": 16.68869039989352,
+        "negative_predictions": 0
+      }
+    },
+    "n_train_endpoints": 306,
+    "recorded_at": "2026-11-16T15:32:56.050738+00:00",
+    "baselines_sha256": "3138ff515e78e9887e466e7cf05dfc588a1c10e4486eb5243785d01e8db990ce",
+    "scaler_sha256": "6a6513acc72808768764c839bd45378606fbf35dcb352f80a1fa6217c78dd638"
+  },
+  "smoke": {
+    "status": "complete",
+    "contract": {
+      "dataset_fingerprint": "2cc61993f08ff092f2a70494dc816b121a20b15c00d8c479e3ecccaeb9aa80c1",
+      "split": {
+        "train": [
+          "c1"
+        ],
+        "validation": [
+          "c4"
+        ],
+        "test": [
+          "c6"
+        ]
+      },
+      "config_fingerprint": "e935bf62fb887d505d99684fede67227f40fbc424e4f25e565f38d01712f1670",
+      "stage": "smoke",
+      "seed": 42,
+      "learning_rate": 0.001,
+      "loss": "MAE",
+      "patience": 10,
+      "dataset_kind": "PHM2010",
+      "implementation_sha256": "16b7917aed5e1654d20bebb861ec412223a595b9e65d693f12fa257fa2787e2d"
+    },
+    "dataset_kind": "PHM2010",
+    "scientific_result": false,
+    "purpose": "technical_smoke_only",
+    "elapsed_this_process_seconds": 1.4644590560001234,
+    "trials": [
+      {
+        "status": "complete",
+        "candidate_id": "small",
+        "epochs_completed": 2,
+        "best_validation_mae_um": 103.74341583251953,
+        "elapsed_seconds": 0.12613280499999746,
+        "history": [
+          {
+            "epoch": 1,
+            "train_mae_um": 110.110336004519,
+            "validation_mae_um": 104.09642028808594,
+            "epoch_seconds": 0.09005554000009397
+          },
+          {
+            "epoch": 2,
+            "train_mae_um": 109.81732008192274,
+            "validation_mae_um": 103.74341583251953,
+            "epoch_seconds": 0.024328602999958093
+          }
+        ],
+        "stopped_early": false
+      }
+    ],
+    "not_run": [],
+    "recorded_at": "2026-11-16T15:33:00.079888+00:00",
+    "projected_max_full_training_seconds": 13.726097160006248,
+    "projection_note": "Dự toán từ smoke cùng dữ liệu, không phải cam kết; checkpoint từng epoch/budget."
+  },
+  "purpose": "Real PHM technical smoke 2 epochs, not final experimental result; test C6 not read by training or baseline."
+}

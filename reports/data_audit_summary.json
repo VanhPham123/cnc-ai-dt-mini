@@ -1,0 +1,129 @@
+{
+  "recorded_at_utc": "2026-11-16T15:32:53.203892+00:00",
+  "status": "full_csv_audit_passed",
+  "source_kind": "user_authorized_mirror",
+  "source_url": "https://filedn.eu/loXpIrTnEJNpqcMnQVXex9m/PhmDatasets/2010%20PHM%20CNC%20MILLING/PHM10_train.zip",
+  "mirror_metadata": "https://github.com/JialingRichard/phmds/blob/main/datasets/phm10.md",
+  "original_publisher_entry": "https://phmsociety.org/phm_competition/2010-phm-society-conference-data-challenge/",
+  "archive_bytes": 3329224892,
+  "mirror_md5_expected": "663f0980b9058a2c83a6bf110054215c",
+  "mirror_md5_actual": "663f0980b9058a2c83a6bf110054215c",
+  "archive_sha256_locally_computed": "6f0c7118770c73685861ecf6551baa07db5336f5d5c37f4d60083828f41d823a",
+  "checksum_scope": "Mirror MD5 and local SHA256 identify this downloaded bundle; not proof of identity with unavailable original PHM archive.",
+  "zip_entries": 957,
+  "zip_uncompressed_bytes": 9372417429,
+  "archive_inventory": {
+    "c1": {
+      "signal_csv_count": 315,
+      "first_cut_id": 1,
+      "last_cut_id": 315,
+      "consecutive_ids": true,
+      "sample_numeric_columns": 7,
+      "wear_header": [
+        "cut",
+        "flute_1",
+        "flute_2",
+        "flute_3"
+      ]
+    },
+    "c4": {
+      "signal_csv_count": 315,
+      "first_cut_id": 1,
+      "last_cut_id": 315,
+      "consecutive_ids": true,
+      "sample_numeric_columns": 7,
+      "wear_header": [
+        "cut",
+        "flute_1",
+        "flute_2",
+        "flute_3"
+      ]
+    },
+    "c6": {
+      "signal_csv_count": 315,
+      "first_cut_id": 1,
+      "last_cut_id": 315,
+      "consecutive_ids": true,
+      "sample_numeric_columns": 7,
+      "wear_header": [
+        "cut",
+        "flute_1",
+        "flute_2",
+        "flute_3"
+      ]
+    }
+  },
+  "zip_crc_validation": "passed: every entry fully read during safe extraction",
+  "full_csv_audit": "passed: seven numeric columns, finite values, nonempty cuts, matching unique consecutive cut IDs, validated three-flute wear schema",
+  "units_authority": "PHM Society source describes force in N, vibration in g, AE-RMS in V, wear 10^-3 mm = um. Raw CSVs have no units header; semantic mapping follows documented PHM order.",
+  "sample_rate_hz_from_source": 50000,
+  "raw_redistributed": false,
+  "training_run": false,
+  "feature_manifest_sha256": "c85b7ec32579f0d6082d8d97a1b19e826296f07d6f84d6e73538246c07c16a98",
+  "dataset_fingerprint": "2cc61993f08ff092f2a70494dc816b121a20b15c00d8c479e3ecccaeb9aa80c1",
+  "prepared_path": "data/derived",
+  "raw_path": "data/raw",
+  "target": "mean(flute_1,flute_2,flute_3); no unit multiplication",
+  "source_units": "um",
+  "split": {
+    "train": [
+      "c1"
+    ],
+    "validation": [
+      "c4"
+    ],
+    "test": [
+      "c6"
+    ]
+  },
+  "prepared_records": {
+    "c1": {
+      "n_cuts": 315,
+      "n_rows": 69200145,
+      "min_rows_per_cut": 127399,
+      "max_rows_per_cut": 254944,
+      "wear_sha256": "e0d89eb79525dca7a18c7d945412801c9883c0c2570ad3833a8c30b45e74863c",
+      "cache_sha256": "b05cd4be8228ba04e899576f8e72054a37c952e0740380a5d77714922ccd91b6",
+      "feature_shape": [
+        315,
+        49
+      ],
+      "labels_shape": [
+        315
+      ],
+      "eligible_endpoints": 306
+    },
+    "c4": {
+      "n_cuts": 315,
+      "n_rows": 70319816,
+      "min_rows_per_cut": 165597,
+      "max_rows_per_cut": 232582,
+      "wear_sha256": "91e9a1bc720a9282f7dfd7c80c95ac22ca396166398321a8bc100482b4995ecb",
+      "cache_sha256": "484e75cb2454a0a29afa287a09ff16a3a008f480a8e534213899a9297fd32c67",
+      "feature_shape": [
+        315,
+        49
+      ],
+      "labels_shape": [
+        315
+      ],
+      "eligible_endpoints": 306
+    },
+    "c6": {
+      "n_cuts": 315,
+      "n_rows": 69139039,
+      "min_rows_per_cut": 192315,
+      "max_rows_per_cut": 225120,
+      "wear_sha256": "7a80b692fd60a75c71ee4edbba9115cec3052c7d0205376b0ee876ddcc0fee7f",
+      "cache_sha256": "d65e88221021e4919e800aa24d5d15aa8f8f98ee369986b5e310ff80e2fe1472",
+      "feature_shape": [
+        315,
+        49
+      ],
+      "labels_shape": [
+        315
+      ],
+      "eligible_endpoints": 306
+    }
+  }
+}
