@@ -1,0 +1,61 @@
+{
+  "status": "proposed_not_trained",
+  "dataset": "PHM2010",
+  "split": {
+    "train": [
+      "c1"
+    ],
+    "validation": [
+      "c4"
+    ],
+    "test": [
+      "c6"
+    ]
+  },
+  "target": "mean_flute_wear_um_after_schema_verification",
+  "sequence_length": 10,
+  "features": [
+    "mean",
+    "std_ddof0",
+    "rms",
+    "max",
+    "min",
+    "p2p",
+    "crest_abs"
+  ],
+  "seed": 42,
+  "device": "cpu",
+  "epochs": 80,
+  "patience": 10,
+  "learning_rate": 0.001,
+  "loss": "MAE",
+  "configs": [
+    {
+      "id": "small",
+      "hidden": 32,
+      "fc": 16,
+      "dropout": 0.1,
+      "batch_size": 16
+    },
+    {
+      "id": "medium",
+      "hidden": 64,
+      "fc": 32,
+      "dropout": 0.1,
+      "batch_size": 16
+    },
+    {
+      "id": "regularized",
+      "hidden": 64,
+      "fc": 32,
+      "dropout": 0.2,
+      "batch_size": 16
+    }
+  ],
+  "search": "fixed_candidates_not_bayesian",
+  "max_trial_seconds": 600,
+  "max_total_training_seconds": 1800,
+  "augmentation": false,
+  "execution_environment": "cloud",
+  "smoke_test_epochs": 2
+}
