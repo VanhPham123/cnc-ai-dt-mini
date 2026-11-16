@@ -1,0 +1,15 @@
+# Large or private runtime files
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+data/
+checkpoints/
+artifacts/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.joblib
+# Keep small reviewed reports/metrics/configs under version control.

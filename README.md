@@ -2,9 +2,9 @@
 Ngày: 16/11/2026. Đây là đặc tả và tài liệu triển khai, chưa phải hệ thống đã huấn luyện.
 
 ## Cách dùng
-1. Giải nén toàn bộ vào một thư mục riêng trên PC Windows.
-2. Mở thư mục CNC_AI_DT_HANDOFF làm dự án cục bộ trong Codex.
-3. Sao chép PROMPT_START.md vào cuộc chat mới.
+1. Giải nén. Đưa NỘI DUNG thư mục CNC_AI_DT_HANDOFF lên thư mục gốc của một repository GitHub riêng dành cho dự án.
+2. Chọn repository đó trong môi trường Codex Cloud; đọc CLOUD_SETUP.md. Không cần VS Code hay Python trên PC.
+3. Sau khi thiết lập và Publish môi trường, mở nhiệm vụ mới rồi sao chép PROMPT_START.md vào cuộc chat mới.
 4. Codex đọc AGENTS.md và docs trước khi triển khai. Bắt đầu bằng kiểm tra dữ liệu và một lượt chạy nhỏ.
 
 ## Có trong gói

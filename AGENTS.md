@@ -13,9 +13,11 @@ Scientific constraints:
 - Explain and log deviations from this plan. Do not silently change target definition, split, units or source.
 
 Engineering constraints:
-- Start CPU-only; inspect actual machine and library support. RX 6600 XT is user-reported, not a verified usable ML accelerator. Never install CUDA for AMD hardware.
+- Execution target: Codex Cloud. Start CPU-only; inspect actual cloud CPU/RAM/disk and Python. User PC hardware is irrelevant. Never assume a GPU or unlimited execution time.
 - Isolated Python environment, reproducible dependency lock after successful installation, fixed seeds and recorded versions.
-- Long training via a standalone script with checkpoint/resume and logs, not a chat-dependent loop. Do not change Windows power settings automatically.
+- Long training via a standalone script with checkpoint/resume and logs, not a chat-dependent loop. A background process is not guaranteed to survive task termination. Save checkpoints and export artifacts before the task ends.
 - Never modify raw data. Record SHA256 and provenance. Stream large files rather than loading all raw runs in RAM.
 - Run meaningful checks in docs/07_ACCEPTANCE.md. Deliver working code, README in Vietnamese, reproducible commands, predictions, metrics and a report of limitations.
 - Maintain PROJECT_STATE.md: completed work, exact commands, data paths, failures, next step. Do not stop after planning when implementation is possible.
+
+Cloud rules: read CLOUD_SETUP.md. Do not modify unrelated repository applications. Do not commit raw data, checkpoints, secrets or virtual environments. Use a project branch; preserve existing work. Commit completed code and small reports, and push only to the user-selected authorized repository when supported; otherwise deliver a patch/source ZIP and state that remote persistence is incomplete. Save PROJECT_STATE.md with each milestone. Do not claim persistence without a successful write/export. Never run training or download PHM archives inside environment install scripts.

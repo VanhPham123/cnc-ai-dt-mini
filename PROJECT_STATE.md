@@ -1,6 +1,5 @@
-# Trạng thái bàn giao
-Đã làm: xác định phạm vi, đóng gói bài gốc/bản dịch, đặc tả phương pháp mini, nguồn PHM, thiết kế split và giao diện.
-Chưa làm: tải/audit PHM, tạo mã hệ thống, cài môi trường trên PC, huấn luyện, đánh giá, kiểm thử UI.
-Bước tiếp theo: chạy M0–M1 trong docs/06_IMPLEMENTATION.md.
-Máy người dùng: Windows; RX 6600 XT được người dùng đề cập; CPU/RAM PC chưa xác nhận. Không nhầm laptop i5/16GB với PC.
-Người dùng cần giải thích để thuyết trình, giữ chủ đề AI-enhanced DT và không tuyệt đối hóa lợi ích AI.
+# Trạng thái
+Đã có: bộ bàn giao, nguồn và cấu hình đề xuất; chuyển sang cloud ngày 16/11/2026.
+Chưa có: dữ liệu thô đã audit, mã hệ thống, môi trường đã cài, mô hình đã học hoặc kết quả thử nghiệm.
+Chưa xác minh: tài nguyên cloud, quyền tải PHM, nội dung repository và quyền push.
+Bước tiếp: đọc CLOUD_SETUP.md, M0 kiểm tra môi trường/repository, M1 dữ liệu. Ghi lại chính xác lệnh, phiên bản, đường dẫn, artifact đã lưu bền vững và việc còn thiếu sau mỗi mốc.
