@@ -54,7 +54,7 @@ Không có baseline/LSTM/MAE/RMSE thực nghiệm để báo cáo. Fixture chỉ
 - scripts/cnc.py export: ZIP source và artifact hợp lệ nếu có, CRC/SHA256, không raw/.venv/secrets; không tự tạo model khi thiếu dữ liệu.
 - Lệnh kiểm thử: OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 MPLCONFIGDIR=/tmp/cnc-mpl .venv/bin/python -m pytest -q --junitxml=reports/software_tests.xml.
 - Không raw data, checkpoint, mô hình hoặc .venv nào được stage vào Git.
-- Push M0 (0acf3e2) và milestone triển khai (d735212) đã thành công trên feature/cnc-replay. Các sửa chữa qua rà soát độc lập được lưu ở commit tiếp theo; trạng thái push sẽ xác minh bằng remote SHA.
+- Push M0 (0acf3e2) và milestone triển khai (d735212) đã thành công trên feature/cnc-replay. Các sửa chữa qua rà soát độc lập đã push thành công ở 764baa8; remote SHA đã kiểm khớp local. Bằng chứng: reports/git_persistence.json.
 
 ## Rà soát độc lập trước thí nghiệm thật
 - last.pt giữ best_snapshot (weights/epoch/score) trong cùng atomic write; resume phục hồi best.pt ngay cả khi crash giữa hai lần ghi.
