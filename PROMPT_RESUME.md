@@ -1,0 +1,1 @@
+Đọc AGENTS.md và PROJECT_STATE.md, kiểm tra các tệp/kết quả hiện có rồi tiếp tục công việc chưa hoàn thành. Không chạy lại tối ưu đã hoàn thành và không tự đổi tập kiểm tra. Nếu tiếp tục huấn luyện, dùng checkpoint phù hợp và xác minh cấu hình, split, scaler giống lượt trước. Báo ngắn gọn kết quả thực, bước tiếp theo và giới hạn.
