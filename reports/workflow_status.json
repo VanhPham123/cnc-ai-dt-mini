@@ -1,18 +1,50 @@
 {
-  "recorded_at_utc": "2026-11-16T14:53:09.764472+00:00",
-  "scope": "Implementation and software validation complete; real PHM experiments blocked",
-  "data_downloaded": false,
-  "archive_sha256": null,
-  "real_metrics": null,
-  "training_completed": false,
-  "blocker": "Runtime restricted network policy does not yet allow filedn.eu (proxy CONNECT 403)",
-  "draft_has_file_dn_domain": true,
-  "runtime_applied": false,
-  "next_commands": [
-    "python scripts/cnc.py download",
-    "python scripts/cnc.py prepare",
-    "python scripts/cnc.py baseline",
-    "python scripts/cnc.py smoke"
-  ],
-  "do_not_run_full_before_smoke_timing": true
+  "recorded_at_utc": "2026-11-16T15:57:23.393629+00:00",
+  "status": "Real PHM audit, experiment and 3D replay complete",
+  "blocker": null,
+  "dataset_kind": "PHM2010",
+  "data_downloaded": true,
+  "archive_sha256": "6f0c7118770c73685861ecf6551baa07db5336f5d5c37f4d60083828f41d823a",
+  "training_completed": true,
+  "evaluation": {
+    "dataset_kind": "PHM2010",
+    "scientific_result": true,
+    "dataset_fingerprint": "2cc61993f08ff092f2a70494dc816b121a20b15c00d8c479e3ecccaeb9aa80c1",
+    "units": "um",
+    "split": "test",
+    "cutter_id": "c6",
+    "models": {
+      "constant": {
+        "n_samples": 306,
+        "mae_um": 31.87608346944061,
+        "rmse_um": 44.314570475923624,
+        "negative_predictions": 0,
+        "inference_ms_median": 0.011347000054229284,
+        "inference_ms_p95": 0.013282250051815936
+      },
+      "ridge": {
+        "n_samples": 306,
+        "mae_um": 5.766599792235787,
+        "rmse_um": 7.500928082090053,
+        "negative_predictions": 0,
+        "inference_ms_median": 0.014340999996420578,
+        "inference_ms_p95": 0.01741824996770447
+      },
+      "lstm": {
+        "n_samples": 306,
+        "mae_um": 44.441882003137934,
+        "rmse_um": 69.35761090605608,
+        "negative_predictions": 0,
+        "inference_ms_median": 0.2168729999993957,
+        "inference_ms_p95": 0.2642734998516971
+      }
+    },
+    "selected_before_test": "medium",
+    "evaluated_at": "2026-11-16T15:34:37.641184+00:00",
+    "predictions_sha256": "68ba769a083cbde1ec284a3f19f8c5591bf54270f2adabb8f11e5df0eb4d186d",
+    "notice": "PHM mirror data; no equivalence claim to Springer experiments"
+  },
+  "offline_html": "artifacts/cnc3d-offline.html",
+  "geometry_and_motion": "illustrative_only",
+  "public_hosting_verified": false
 }

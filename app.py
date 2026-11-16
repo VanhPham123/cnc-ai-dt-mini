@@ -9,6 +9,7 @@ import sys
 import numpy as np
 import pandas as pd
 import streamlit as st
+import streamlit.components.v1 as components
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
@@ -17,12 +18,14 @@ from cncdt.data import load_record, prepared_manifest
 from cncdt.evaluation import metrics
 from cncdt.model import frozen_predictor
 from cncdt.twin import Event, ToolTwin
+from cncdt.scene import scene_html
+from cncdt.telemetry import empty_scene, force_snapshot
 
-st.set_page_config(page_title="CNC · Trạng thái dao", page_icon="⚙️", layout="wide")
-st.title("CNC · Theo dõi độ mòn dao")
-st.caption("Nguyên mẫu AI-enhanced Digital Twin · dữ liệu gia công ghi sẵn phát lại · không kết nối hoặc điều khiển CNC thật")
+st.set_page_config(page_title="Phòng thí nghiệm CNC 3D", page_icon="⚙️", layout="wide")
+st.title("Phòng thí nghiệm CNC 3D")
+st.caption("Máy 3D minh họa · tín hiệu gia công ghi sẵn phát lại · không kết nối hoặc điều khiển CNC thật")
 
-with st.expander("Hiểu AI và Digital Twin để thuyết trình", expanded=True):
+with st.expander("Hiểu AI và Digital Twin để thuyết trình", expanded=False):
     st.markdown(
         "**AI ước tính:** tín hiệu lực, rung, phát xạ âm → 49 đặc trưng/cut → cửa sổ 10 cut → mòn ước tính (µm).\n\n"
         "**Digital Twin cập nhật:** nhận từng cut đúng thứ tự, lưu trạng thái riêng của dao và nguồn dữ liệu. "
@@ -36,30 +39,61 @@ if fixture:
     st.warning("KIỂM THỬ PHẦN MỀM BẰNG DỮ LIỆU TỔNG HỢP — không phải dữ liệu PHM hoặc kết quả khoa học.")
 
 with st.sidebar:
-    st.header("Nguồn và mô hình")
-    prepared_path = st.text_input("Thư mục dữ liệu đã audit", os.getenv("CNC_DT_PREPARED", str(ROOT/"data/derived")))
-    run_path = st.text_input("Thư mục thí nghiệm đã đóng băng", os.getenv("CNC_DT_RUN_DIR", str(ROOT/"artifacts/phm2010")))
+    st.header("Điều khiển thí nghiệm")
+    with st.expander("Thiết lập tệp · nâng cao"):
+        prepared_path = st.text_input("Thư mục dữ liệu đã audit", os.getenv("CNC_DT_PREPARED", str(ROOT/"data/derived")))
+        run_path = st.text_input("Thư mục thí nghiệm đã đóng băng", os.getenv("CNC_DT_RUN_DIR", str(ROOT/"artifacts/phm2010")))
+        raw_path = st.text_input("Thư mục tín hiệu gốc", os.getenv("CNC_DT_RAW", str(ROOT/"data/raw")))
     model_name = st.selectbox("Bộ ước tính", ["lstm", "ridge", "constant"],
                              format_func=lambda x: {"lstm": "LSTM đã chọn bằng validation",
                                                     "ridge": "Đối chứng Ridge",
                                                     "constant": "Đối chứng trung bình train"}[x])
     cutter = st.selectbox("Dao phát lại", ["c6", "c4", "c1"],
+                          index=0 if (Path(run_path)/"selection.json").exists() else 2,
                           format_func=lambda x: {"c6": "C6 · test đã đánh giá cuối",
                                                  "c4": "C4 · validation", "c1": "C1 · train"}[x])
     speed = st.slider("Tốc độ phát lại (cut/giây)", .25, 5.0, 1.0, .25)
     st.caption("Không phải tần số lấy mẫu hay tốc độ gia công thực.")
 
+
+@st.cache_data(show_spinner=False, max_entries=16)
+def cached_force(prepared, raw, cutter_id, cut_id, dataset_id, is_fixture):
+    return force_snapshot(prepared, raw, cutter_id, cut_id, fixture=is_fixture)
+
+
+def show_scene(manifest=None, record=None, index=None, estimate=None, reference=None):
+    if manifest is not None and record is not None and index is not None:
+        cut_id = int(record["cut_ids"][index])
+        try:
+            payload = cached_force(prepared_path, raw_path, cutter, cut_id,
+                                   manifest["fingerprint"], fixture)
+        except (ValueError, OSError) as error:
+            payload = empty_scene(f"Không dùng telemetry chưa xác minh: {error}")
+        payload["estimated_wear_um"] = estimate
+        payload["reference_wear_um"] = reference
+    else:
+        payload = empty_scene("Hình học và chuyển động máy chỉ minh họa. Chưa phát dữ liệu; không tạo thông số lực giả.")
+    components.html(scene_html(payload), height=850, scrolling=True)
+
+
+manifest, record = None, None
 try:
     manifest = prepared_manifest(prepared_path, fixture=fixture)
-    selection = read_json(Path(run_path)/"selection.json")
-    if manifest["fingerprint"] != selection["dataset_fingerprint"]:
-        raise ValueError("Dữ liệu không cùng fingerprint với mô hình đã chọn.")
     if cutter == "c6" and not (Path(run_path)/"evaluation/metrics.json").exists():
         raise ValueError("Cần hoàn thành đánh giá test đã đóng băng trước khi replay C6.")
     record = load_record(prepared_path, cutter, manifest)
+    selection = read_json(Path(run_path)/"selection.json")
+    if manifest["fingerprint"] != selection["dataset_fingerprint"]:
+        raise ValueError("Dữ liệu không cùng fingerprint với mô hình đã chọn.")
     predictor = frozen_predictor(run_path, model_name, fixture=fixture)
 except (ValueError, FileNotFoundError, KeyError, OSError) as error:
-    st.error(f"Chưa có dữ liệu/mô hình hợp lệ để phát lại: {error}")
+    if record is not None:
+        st.info("Đã có tín hiệu được audit. Bạn có thể xem lực trên máy 3D; ước tính AI chờ mô hình đã đóng băng.")
+        selected_cut = st.slider("Lượt cắt để xem tín hiệu", 1, len(record["cut_ids"]), 1)
+        show_scene(manifest, record, selected_cut-1)
+    else:
+        show_scene()
+        st.error(f"Chưa có dữ liệu/mô hình hợp lệ để phát lại: {error}")
     source_path = ROOT/"reports/source_access.json"
     if source_path.exists():
         st.warning(read_json(source_path).get("summary", "Nguồn dữ liệu đang được kiểm tra."))
@@ -130,6 +164,11 @@ def replay_panel():
         st.session_state.index += 1
         st.session_state.step_requested = False
     state = st.session_state.twin.state
+    # 3D is the primary view; values shown here come only from the current
+    # already-replayed cut, never from future reference labels.
+    show_scene(manifest, record, st.session_state.index-1 if st.session_state.index else None,
+               state.estimated_wear_um,
+               float(record["y"][st.session_state.index-1]) if st.session_state.index else None)
     st.progress(st.session_state.index/len(record["X"]),
                 text=f"Đã phát {st.session_state.index}/{len(record['X'])} lượt cắt")
     a, b, c, d = st.columns(4)

@@ -1,6 +1,6 @@
 {
   "checked_at": "2026-11-16T15:27:10.660763+00:00",
-  "status": "downloaded_and_extracted",
+  "status": "audited_and_experiment_completed",
   "source_kind": "user_authorized_mirror",
   "original_publisher": "PHM Society",
   "original_entry": "https://phmsociety.org/phm_competition/2010-phm-society-conference-data-challenge/",
@@ -41,5 +41,5 @@
     "c4": 316,
     "c6": 316
   },
-  "summary": "Đã tải mirror được người dùng cho phép; MD5/ZIP đã kiểm tra, SHA256 tự tính. Cần chạy prepare để audit schema và features."
+  "summary": "Đã tải mirror có MD5/SHA256/ZIP/CRC; audit C1/C4/C6 mỗi315cut đạt, đã chạy baseline/smoke/full và đánh giá C6. Nguồn mirror, không khẳng định trùng archive PHM gốc."
 }

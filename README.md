@@ -1,10 +1,22 @@
-# CNC AI-enhanced Digital Twin mini
+# CNC 3D · AI-enhanced Digital Twin mini
+
+## Xem máy CNC 3D và thông số lực
+
+Khung cảnh CNC tự dựng có bàn, phôi, trục chính/dao và cảm biến. Kéo để xoay, cuộn để zoom, bấm dao/phôi/cảm biến mở popup. Fx/Fy/Fz lấy từ PHM; Fxy tính từ lực, không là cảm biến thứ tư. Chọn thống kê mean/RMS/min/max. Hình học, kích thước tương đối và chuyển động **chỉ minh họa**, không là quỹ đạo máy đo được hoặc mô phỏng vật lý cắt gọt.
+
+- Mã mới: `feature/cnc-3d-viewer`, kế thừa `feature/cnc-replay`.
+- Chạy cloud: `python -m streamlit run app.py --server.headless true --server.port 8501`.
+- Bản HTML offline: `artifacts/cnc3d-offline.html`, tải và mở bằng Chrome/Edge hỗ trợ WebGL; không cần Python để xem.
+- Offline chỉ chứa thống kê đã audit/kết quả AI đã đóng băng, không raw waveform. Ứng dụng cloud đọc raw để hiển thị waveform lấy mẫu thưa.
+- Nguồn hình 3D: geometry do mã dự án dựng bằng Three.js 0.160.1; không dùng CAD ngoài. LICENSE và npm SHA512 SRI trong `web/vendor/`.
+
+Đã tải/audit PHM thật: mỗi C1/C4/C6 có 315 cut. Chọn LSTM medium bằng C4 trước test. C6 RMSE LSTM **69,3576 µm**, Ridge **7,5009 µm**; LSTM khái quát kém hơn Ridge trong lần thử này, không điều chỉnh sau xem test. Xem [báo cáo thực nghiệm](reports/PHM_EXPERIMENT.md) và [thiết kế 3D](docs/09_CNC_3D_VIEWER.md).
 
 AI ước tính độ mòn từ tín hiệu gia công; Digital Twin nhận từng cut theo thứ tự và cập nhật trạng thái riêng của dao. Đây là **recorded data replay**, không kết nối/điều khiển CNC thật, không camera đo trực tiếp và không học online.
 
 ## Trạng thái và mục đích
 
-Mã triển khai ở nhánh `feature/cnc-replay`. Pipeline, checkpoint/resume và giao diện tiếng Việt đã có; kết quả thực tế ở [PROJECT_STATE.md](PROJECT_STATE.md), [reports/source_access.json](reports/source_access.json), [reports/environment.json](reports/environment.json).
+Mã hiện ở `feature/cnc-3d-viewer`. Pipeline, checkpoint/resume, dữ liệu PHM đã audit, mô hình và giao diện 3D đã có; kết quả thực tế ở [PROJECT_STATE.md](PROJECT_STATE.md), [reports/PHM_EXPERIMENT.md](reports/PHM_EXPERIMENT.md), [reports/source_access.json](reports/source_access.json).
 
 Không có dữ liệu/mô hình thì CLI phải báo lỗi và UI hiển thị cách khắc phục; không tự sinh dữ liệu thay thế. **Fixture tổng hợp chỉ kiểm thử phần mềm, không là PHM hoặc kết quả nghiên cứu.** Không dùng thời gian fixture để dự toán huấn luyện PHM.
 

@@ -1,0 +1,13 @@
+{
+  "package": "three",
+  "version": "0.160.1",
+  "metadata_url": "https://registry.npmjs.org/three/0.160.1",
+  "tarball_url": "https://registry.npmjs.org/three/-/three-0.160.1.tgz",
+  "npm_integrity": "sha512-Bgl2wPJypDOZ1stAxwfWAcJ0WQf7QzlptsxkjYiURPz+n5k4RBDLsq+6f9Y75TYxn6aHLcWz+JNmwTOXWrQTBQ==",
+  "integrity_verified": true,
+  "tarball_sha256": "d462f9bb4a53d0a75f5ebba49ec1c69847f166cd1bd6cbfdd98ce0b5b7988609",
+  "files": {
+    "three.module.min.js": "3e690ac7d180b0aadf0891bea39eec643e29e2d3e75c99b18689518665f69ba6",
+    "THREE-LICENSE.txt": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+  }
+}

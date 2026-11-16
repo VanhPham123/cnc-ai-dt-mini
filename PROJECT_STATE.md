@@ -40,4 +40,5 @@ README.md/docs09 có cách xem và nguồn; web/vendor lưu Three.jsMIT/SRI. rep
 Chưa liveCNC/camera/closedloop/FEM/RUL; không tái lập chính xác bài Springer hoặc dùng33.17/119.36µm làm kếtquảnhóm. Geometry/motion/relative dimensions chỉ minh họa, không thông số vận hành.
 
 ## Tiếp theo
-Hoàn tất kiểm thử bản offline315cut, xuất và kiểmCRC/SHA256artifacts; commit/push nhánh dự án; báo kết quảpush thực tế. Không Publish.
+Bản offline315cut đã kiểm native Play/Pause/Step/Reset/slider, giữcamera, warmup9cut, kếtthúctựdừng; zeroJSerrors/zeroexternalrequests. Toàn suite65tests đạt. HTML artifacts/cnc3d-offline.html có315cut/306frozenpredictions, khôngrawwaveform, cóSHA256sidecar. Mã/kếtquả trên feature/cnc-3d-viewer; milestonedata48f4aa7 đãpush, milestone3D sẽverifyremoteSHA. Không Publish.
+Lệnh tái tạo HTML: .venv/bin/python scripts/export_3d.py (thêm --overwrite khi cố ý thay tệp đã có). ZIPkhôiphục dùng scripts/cnc.py export, khôngraw/.venv/secrets. Các tiến trình không bảo đảm sống qua task; tải artifact trước khi kết thúc.

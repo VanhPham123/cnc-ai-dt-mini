@@ -1,33 +1,29 @@
-# Báo cáo triển khai mini CNC AI-enhanced Digital Twin
+# Kết quả hiện tại — CNC 3D và dữ liệu PHM thật
 
-## Kết quả thực tế
+Đã có khung cảnh CNC tương tác: máy/bàn/phôi/dao/cảm biến tự dựng, xoay/zoom, popup lực, phát dữ liệu và so sánh wear AI với reference. Three.js0.160.1 được kiểm npm SRI/MIT, không cần nguồn CAD ngoài. Hình học/kích thước/chuyển động chỉ minh họa; không tái hiện quỹ đạo máy thật hoặc mô phỏng vật lý cắt gọt.
 
-Đã có mã chạy được cho tải/audit dữ liệu, feature streaming, đối chứng mean/Ridge, LSTM có checkpoint/resume, đánh giá test riêng, replay và giao diện tiếng Việt. Môi trường cloud đã khôi phục thành công: Python 3.12.14, PyTorch CPU, quota 4 CPU/32 GiB. Kiểm thử phần mềm: **44 đạt**, gồm lỗi crash giữa last/best checkpoint, rò rỉ test, resume, đơn vị/schema, event sai thứ tự và export không raw.
+## Nguồn và audit
+PHM Society2010 qua mirror do người dùng cho phép; file3329224892byte, MD5 khớp663f0980b9058a2c83a6bf110054215c. SHA256 tự tính6f0c7118770c73685861ecf6551baa07db5336f5d5c37f4d60083828f41d823a. Checksum này không chứng minh trùng archive PHM gốc. MỗiC1/C4/C6 có315cut,315nhãn3răng; tổng208659000hàng/7kênh hữu hạn, join cut_idđúng, rawreadonly.
 
-Giao diện đã mở trong Chromium nội bộ. Kiểm thử bằng fixture tổng hợp có cảnh báo xác nhận Phát tự động, Tạm dừng, Từng cut và Đặt lại hoạt động. Đây là kiểm thử phần mềm; không là dữ liệu hoặc kết quả PHM. Chưa xác minh hosting/link public.
+Fx/Fy/Fz(N),ax/ay/az(g),AE-RMS(V),50kHz theo nguồn PHM. Wear10^-3mm=µm; targetmean3răng không nhân1000. Fxy là đại lượng tính sqrt(Fx²+Fy²), không là cảm biến mới hoặc đầu vào AI bổ sung.
 
-**Chưa có kết quả huấn luyện hoặc MAE/RMSE trên PHM thật.** Trang PHM đọc được nhưng các link CDN trả HTML đỗ tên miền. Người dùng cho phép mirror PHM10_train.zip; metadata GitHub khớp URL, MD5 663f0980b9058a2c83a6bf110054215c và kích thước mong đợi 3.329.224.892 byte. Runtime hiện chặn filedn.eu bằng proxy 403. Miền đã lưu trong draft, chưa áp dụng runtime; không Publish.
+## Thí nghiệm thực đã hoàn tất
+Baseline fitC1/kiểmC4 trước smoke2epoch. Smoke wall4.38giây,peak~381MiB; dự toánfull13.73giây đủbudget. Full wall10.04giây,earlystop50/42/39epoch; chọn medium bằng C4MAE9.8532µm, đóng băng trước C6.
 
-Chưa có archive đầy đủ nên chưa tính SHA256 archive, chưa audit layout thực C1/C4/C6 và chưa chạy baseline/smoke/full/test thật. Bằng chứng: source_access.json, software_validation.json và software_tests.xml. Không thay bằng dữ liệu giả rồi trình bày như kết quả nghiên cứu.
+FinaltestC6 cùng306cut:
 
-## AI làm gì, Digital Twin làm gì?
+| Model | MAE µm | RMSE µm |
+|---|---:|---:|
+| Constant |31.8761|44.3146|
+| Ridge |5.7666|7.5009|
+| LSTM medium |44.4419|69.3576|
 
-AI học quan hệ tín hiệu–mòn dao: mỗi cut tạo 49 đặc trưng lực/rung/AE, ghép cửa sổ 10 cut cùng dao, rồi ước tính wear sau cut. Target dự án là mean ba răng, đơn vị µm theo nguồn PHM; không nhân thêm 1000. Scaler chỉ fit C1.
+LSTM kém Ridge trênC6; giữ kết quả và không tune/chọn lại sau test. Một cutter validation chưa đủ chứng minh khái quát. Replay khớp offline; nhãn không vào AI. Chi tiết/provenance/checksums/lệnh/timing ở PHM_EXPERIMENT.md và các JSON actual.
 
-Digital Twin quản lý trạng thái từng dao: cutter_id, cut_id, nguồn, model_id, ước tính, trạng thái warmup và thời điểm phần mềm xử lý. Nó nhận cut theo thứ tự, từ chối trùng/thiếu/sai thứ tự, reset history khi đổi dao và giữ log cũ theo run_id. Chín cut đầu chưa đủ history nên chưa ước tính. Nhãn đo được ghép riêng sau AI để đánh giá, không làm input.
+## Xem bản 3D
+Tải artifacts/cnc3d-offline.html và mở Chrome/Edge hỗ trợWebGL. Dữ liệu được tính trước bằng model đóng băng; HTML chỉ phát lại, không huấn luyện. Bản offline không mang rawwaveform; appStreamlit đọc raw để hiển thị waveform lấy mẫu thưa. Popup phân biệt thống kê toàncut, Fxy tính toán, AIestimate và measuredreference. Giá trị thiếu hiện—, không tự sinh tín hiệu.
 
-## Thí nghiệm đã định trước và bước tiếp
+Mã/model/cache/report được xuất riêng để khôi phục, raw/.venv/secrets không Git. Không mặc định tiến trình hoặc raw sống qua task mới. Hiện không có hosting public được xác minh.
 
-1. Áp dụng quyền mạng filedn.eu; tải có resume, kiểm size/MD5 mirror/ZIP/CRC, tính SHA256 và ghi rõ nguồn mirror. Checksum mirror không chứng minh trùng archive PHM gốc.
-2. Audit cut_id, 7 cột tín hiệu, nhãn ba răng, µm, NaN/Inf, hash và nguồn. Không đúng thì dừng, không đoán.
-3. Chạy đối chứng C1→C4 trước; smoke LSTM small 2 epoch, đo thời gian thật rồi mới quyết định chạy ba cấu hình.
-4. Chọn bằng C4 validation MAE; đóng băng model trước khi mở C6. Báo MAE/RMSE µm trên cùng các cut đủ history, không clip dự đoán âm hoặc chỉnh thiết kế bằng test.
-5. Xuất checkpoint/cache/predictions/metrics thật, replay, HTML/hình và cập nhật báo cáo.
-
-Mã lệnh đầy đủ trong README.md. Raw, .venv, secrets và checkpoint không commit Git; artifact cần thiết xuất ZIP riêng kèm SHA256. Gói hiện tại chỉ có source/báo cáo, không giả tạo model PHM.
-
-## Giới hạn để thuyết trình trung thực
-
-Đây là nguyên mẫu phát lại dữ liệu, chưa live CNC, chưa điều khiển vòng kín, chưa RUL hoặc kiểm chứng hiệu quả kinh tế/tuổi thọ dao. Ba cutter hạn chế khả năng khái quát. Thời điểm xử lý/tốc độ replay không phải thời gian/tốc độ máy, inference_ms không là độ trễ toàn CNC.
-
-Bài Springer S1 là tham khảo phương pháp, dùng dữ liệu/thí nghiệm khác; không tuyên bố tái lập và không nhận 33.17/119.36 µm làm kết quả nhóm. Trích dẫn nguồn gốc PHM Society; ghi rõ mirror. PDF/bản dịch giữ nguyên.
+## Giới hạn
+Chưa liveCNC, camera, FEM, closedloop, RUL hay kiểm chứng hiệu quảkinhtế/tuổithọdao. Không dùng33.17/119.36µm của bàiSpringer làm kết quả nhóm; PHM khác thí nghiệmA–J. Đây là nguyên mẫu giáo dục dùng dữ liệu ghi sẵn, không là bản tái lập chính xác.
