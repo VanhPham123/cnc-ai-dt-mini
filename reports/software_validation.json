@@ -1,0 +1,40 @@
+{
+  "recorded_at_utc": "2026-11-16T10:18:01.878032+00:00",
+  "purpose": "SOFTWARE VALIDATION ONLY; no PHM experimental metrics",
+  "tests": 35,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "pytest_exit_code": 0,
+  "junit": "reports/software_tests.xml",
+  "junit_sha256": "a52fa1bccfc5e4456a23317868f2b656a13c0e3d9a7a3d21b3cc6ee614b08367",
+  "source_sha256": {
+    "app.py": "c257c586e129267d389c30f4af1bbc52c10b8084548da4b038e01e587c34b1de",
+    "src/cncdt/__init__.py": "25f8ab8feaccb27bb0d91ef44a4ff86af3693fb64ca861aa308d5656903994f6",
+    "src/cncdt/cli.py": "c1863ac6962bc6d39e94d0f2918436194c4fa8303435a78280689789c7b7e4a8",
+    "src/cncdt/common.py": "a908eb644a1e32198486f56813b9eb23a2449824ab9252fc45dbc50e7d0b13c4",
+    "src/cncdt/data.py": "921970416d6f9a89698fd899e63301594cfb39fd5897247d80dab822af205052",
+    "src/cncdt/evaluation.py": "d96921f76a793c1d99c9c97eb5615ae73f7dcb048c46e26bc21052e10ee353b5",
+    "src/cncdt/features.py": "4aa68fb379350a6a8b42ca4e70e3e380714c175a595b18304331ee17826c2603",
+    "src/cncdt/model.py": "bc649f580b37cbecc52cfdef8d948baa2e7c6ef4f6baa37487c6f96853cb9724",
+    "src/cncdt/report.py": "ddb92a5b3554a75e6300a7ac2a5265a4423fcfd10fb1da570bdb612f49be1c22",
+    "src/cncdt/training.py": "6acf43e6918ad2906d6576792268ef524820277077efc039b76296a13cbfde90",
+    "src/cncdt/twin.py": "7b720b299d2c9edbbcd5a504fb4c25a6144681a926c7ce84759ed1575f3c1352",
+    "tests/conftest.py": "a721307218abbd3e8b521b513c754ad67f312c1565079b626559c75cd54e18c4",
+    "tests/test_cli_export.py": "cc3a89302c69bb541fd2878c3304905c4b97c4c845ff2d486ffe5bdc28001f97",
+    "tests/test_data_features.py": "14423896c2826dd5c457af917ba93732d4240fe0c2d449ebbfe367f5985ceedd",
+    "tests/test_training_replay.py": "f55636e43b4d0eb66d0e1ce6f0bb5377cfaefa246d22fe1d8f70664cec798dab",
+    "tests/test_ui_report.py": "f12200363b87a4f571fa1a0ef58363e72b17de4cfb60b94ab081f7525014769b"
+  },
+  "native_browser": {
+    "server_health": "HTTP 200 ok",
+    "vietnamese_missing_data_ui": true,
+    "fabricated_metrics_displayed": false,
+    "javascript_errors_observed": 0,
+    "screenshot": "reports/ui_missing_data.png"
+  },
+  "real_phm_smoke_epochs_executed": 0,
+  "real_phm_training_executed": false,
+  "real_test_evaluation_executed": false,
+  "resume_note": "Float32 tolerance 1e-6 and identical Torch RNG continuation checked on synthetic software fixtures only."
+}

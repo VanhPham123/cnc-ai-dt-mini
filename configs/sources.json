@@ -1,0 +1,12 @@
+{
+  "original_publisher": "PHM Society",
+  "original_entry": "https://phmsociety.org/phm_competition/2010-phm-society-conference-data-challenge/",
+  "mirror_metadata": "https://github.com/JialingRichard/phmds/blob/main/datasets/phm10.md",
+  "mirror_metadata_raw": "https://raw.githubusercontent.com/JialingRichard/phmds/main/datasets/phm10.md",
+  "mirror_url": "https://filedn.eu/loXpIrTnEJNpqcMnQVXex9m/PhmDatasets/2010%20PHM%20CNC%20MILLING/PHM10_train.zip",
+  "mirror_md5": "663f0980b9058a2c83a6bf110054215c",
+  "expected_bytes": 3329224892,
+  "authorization": "User supplied and explicitly authorized this fallback mirror.",
+  "checksum_scope": "Mirror MD5 only; SHA256 is computed locally. Neither establishes identity with an unavailable original archive.",
+  "redistribution": "Do not redistribute raw data. Keep the original PHM Society citation."
+}

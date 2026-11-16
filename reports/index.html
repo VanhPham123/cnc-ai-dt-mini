@@ -1,0 +1,42 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Nguyên mẫu AI-enhanced Digital Twin giám sát mòn dao</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:1000px;margin:40px auto;padding:0 24px;color:#183043;background:#f5f7fa}
+h1{line-height:1.2}section{background:white;padding:24px;border-radius:14px;margin:20px 0}
+.status{background:#e9f2ff;padding:16px;border-left:5px solid #276db0}
+.flow{display:flex;gap:10px;flex-wrap:wrap}.flow span{background:#edf3f7;border-radius:8px;padding:12px}
+table{border-collapse:collapse;width:100%}th,td{padding:10px;text-align:left;border-bottom:1px solid #d9e1e8}
+code{background:#edf3f7;padding:3px 6px}a{color:#155d96}</style>
+<h1>Nguyên mẫu AI-enhanced Digital Twin giám sát mòn dao</h1><p>Nguyên mẫu giáo dục • dữ liệu gia công ghi sẵn phát lại • CPU</p>
+<p class="status">Chưa có kết quả thực nghiệm PHM. Không kết nối hoặc điều khiển máy CNC thật.</p>
+<section><h2>Chương trình giải quyết việc gì?</h2>
+<p>AI ước tính độ mòn dao từ tín hiệu lực, rung và phát xạ âm. Digital Twin lưu trạng thái riêng của dao,
+nhận từng lượt cắt theo thứ tự, cập nhật ước tính và theo dõi nguồn dữ liệu. Không có phép đo camera trực tiếp.</p>
+<div class="flow"><span>Tín hiệu đã ghi</span><span>49 đặc trưng / cut</span><span>AI dự đoán mòn</span>
+<span>Trạng thái dao</span><span>Giao diện replay</span></div>
+<p>Nhãn đo thực đi vào bộ đánh giá riêng, không đi vào đầu vào AI.</p></section>
+<section><h2>Dữ liệu và nguồn</h2><p>Nguồn PHM gốc công bố link CDN đang trả HTML đỗ tên miền. Mirror được người dùng cho phép chưa tải/kiểm tra thành công: &lt;urlopen error Tunnel connection failed: 403 Forbidden&gt;</p>
+<p>Trích dẫn: PHM Society, 2010 CNC milling data challenge.
+<a href="https://phmsociety.org/phm_competition/2010-phm-society-conference-data-challenge/">Trang nguồn</a>.
+Bản tải từ mirror phải được ghi rõ; MD5 mirror và SHA256 tự tính không chứng minh đồng nhất với archive gốc không còn tải được.</p>
+<p>7 kênh: Fx/Fy/Fz (N), ax/ay/az (g), AE-RMS (V); nguồn mô tả 50 kHz/kênh.
+Wear sau cut có đơn vị 10⁻³ mm = µm. Target dự án: trung bình ba răng, không nhân thêm 1000.</p></section>
+<section><h2>Phương pháp và chống rò rỉ dữ liệu</h2>
+<p>Train C1, validation C4, test C6. Scaler chỉ fit C1. Mỗi cut tạo 7 thống kê cho mỗi kênh:
+mean, std (ddof=0), RMS, max, min, P2P, crest tuyệt đối. Cửa sổ gồm 10 cut cùng dao,
+kết thúc tại cut cần dự đoán; không nhìn tương lai.</p>
+<p>Đối chứng: mean train và Ridge alpha=1. LSTM một lớp, đầu ra bước cuối → Linear → ReLU →
+Dropout → Linear; học bằng MAE và Adam. Chọn một trong ba cấu hình bằng validation, đóng băng trước khi mở test.
+Smoke 2 epoch là kiểm thử kỹ thuật, không là kết quả cuối.</p></section>
+<section><h2>Kết quả thực tế</h2><p>Không hiển thị chỉ số mô hình khi chưa có đánh giá dữ liệu thực hợp lệ.</p></section>
+<section><h2>AI và Digital Twin khác nhau thế nào?</h2>
+<p>AI là bộ dự đoán: features → estimated_wear_um. Digital Twin là lớp trạng thái:
+cutter_id, cut_id, model_id, nguồn, trạng thái warmup, thời điểm phần mềm xử lý và lịch sử cập nhật.
+Chín cut đầu chưa đủ cửa sổ nên chưa có ước tính. Đổi dao/reset sẽ xóa history đang dùng, giữ log cũ theo run_id.
+Từ chối event trùng, thiếu hoặc sai thứ tự. Tốc độ replay không phải tốc độ máy.</p></section>
+<section><h2>Giới hạn và cách thuyết trình trung thực</h2>
+<p>Chỉ ba cutter; split theo cutter hạn chế khả năng khái quát. Ước tính wear sau cut, chưa phải tuổi thọ còn lại.
+Replay không chứng minh độ trễ thực trong xưởng, tiết kiệm chi phí, kéo dài tuổi thọ dao hay điều khiển vòng kín.
+Bài Springer S1 là tham khảo phương pháp, dùng thí nghiệm khác; không tuyên bố tái lập và không dùng
+33.17/119.36 µm làm kết quả của dự án này. Dự đoán âm được báo, không tự cắt về 0 khi chấm điểm.</p>
+<p>Đây là báo cáo HTML độc lập; việc mở báo cáo không đồng nghĩa đã triển khai website.</p></section>
+<footer>Tạo từ trạng thái thực tại 2026-11-16T10:10:20.643461+00:00. Chi tiết: PROJECT_STATE.md và reports/.</footer></html>

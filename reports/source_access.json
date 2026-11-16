@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-11-16T09:53:03.220846+00:00",
+  "status": "blocked",
+  "source_kind": "user_authorized_mirror",
+  "original_publisher": "PHM Society",
+  "original_entry": "https://phmsociety.org/phm_competition/2010-phm-society-conference-data-challenge/",
+  "mirror_metadata": "https://github.com/JialingRichard/phmds/blob/main/datasets/phm10.md",
+  "mirror_metadata_raw": "https://raw.githubusercontent.com/JialingRichard/phmds/main/datasets/phm10.md",
+  "mirror_url": "https://filedn.eu/loXpIrTnEJNpqcMnQVXex9m/PhmDatasets/2010%20PHM%20CNC%20MILLING/PHM10_train.zip",
+  "mirror_md5": "663f0980b9058a2c83a6bf110054215c",
+  "expected_bytes": 3329224892,
+  "authorization": "User supplied and explicitly authorized this fallback mirror.",
+  "checksum_scope": "Mirror MD5 only; SHA256 is computed locally. Neither establishes identity with an unavailable original archive.",
+  "redistribution": "Do not redistribute raw data. Keep the original PHM Society citation.",
+  "official_source": {
+    "source_page": "https://phmsociety.org/phm_competition/2010-phm-society-conference-data-challenge/",
+    "retrieved_at": "2026-11-16T09:53:04.267054+00:00",
+    "source_page_sha256": "d8141c138b987f53384440caf26945ccd82544355d8e5812f2e96d5ac7249fab",
+    "links": {
+      "c1": "http://cdn.teamholistic.net/phmconference.org/c1.zip",
+      "c4": "http://cdn.teamholistic.net/phmconference.org/c4.zip",
+      "c6": "http://cdn.teamholistic.net/phmconference.org/c6.zip"
+    },
+    "source_units": "um",
+    "sample_rate_hz": 50000,
+    "channels": [
+      "Fx_N",
+      "Fy_N",
+      "Fz_N",
+      "ax_g",
+      "ay_g",
+      "az_g",
+      "AE_RMS_V"
+    ],
+    "license_notes": "Trang công bố dữ liệu cho data challenge; chưa tìm thấy giấy phép tái phân phối mở. Không phân phối raw data."
+  },
+  "mirror_metadata_sha256": "b251c1a72a91439fced12e3de6e1da6b85a482e3db67ad0add0d90a4619f6717",
+  "error": "URLError: <urlopen error Tunnel connection failed: 403 Forbidden>",
+  "summary": "Nguồn PHM gốc công bố link CDN đang trả HTML đỗ tên miền. Mirror được người dùng cho phép chưa tải/kiểm tra thành công: <urlopen error Tunnel connection failed: 403 Forbidden>"
+}
