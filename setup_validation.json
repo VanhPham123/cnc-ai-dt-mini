@@ -1,0 +1,72 @@
+{
+  "recorded_at_utc": "2026-11-16T09:23:20.757682+00:00",
+  "repository": "VanhPham123/cnc-ai-dt-mini",
+  "baseline_commit": "e00de79c8237731b31e2f1743f11c056468a8a9f",
+  "scope": "environment_setup_only",
+  "training_run": false,
+  "phm_archives_downloaded": false,
+  "original_document_contents_modified": false,
+  "layout": {
+    "docs": 8,
+    "references": 3,
+    "scripts": 2,
+    "configs": 1
+  },
+  "integrity": {
+    "original_manifest_before_moves": "22/22 matched",
+    "original_manifest_after_moves": "22/22 matched",
+    "original_files_unchanged_after_installer_fix": 21,
+    "changed_original_file": "scripts/cloud_install.sh",
+    "final_manifest_entries_verified": 23
+  },
+  "installation": {
+    "command": "bash scripts/cloud_install.sh",
+    "bootstrap_exit_code": 0,
+    "locked_repeat_exit_code": 0,
+    "lock_preserved_on_repeat": true,
+    "pinned_packages": 56,
+    "lock_sha256": "d0195ba0551d27a9e2c62dc8036bc5d6e9bc5ca07c2f5880d8023a777d54008d",
+    "pip_check": "No broken requirements found"
+  },
+  "dependency_smoke": {
+    "status": "passed",
+    "training": false,
+    "checks": [
+      "CPU-only PyTorch tensor multiplication matched NumPy",
+      "pandas column sum",
+      "SciPy FFT known-value check",
+      "scikit-learn MAE known-value check",
+      "Matplotlib PNG rendering in memory",
+      "Streamlit and pytest imports"
+    ]
+  },
+  "python": "3.12.14",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "matplotlib": "3.11.2",
+    "streamlit": "1.67.0",
+    "pytest": "9.2.0"
+  },
+  "runtime_limits_observed": {
+    "os_cpu_count": 5,
+    "cgroup_cpu_quota_cores": 4,
+    "cgroup_memory_limit_bytes": 34359738368
+  },
+  "setup_changes": [
+    "Installer reuses pinned lock instead of upgrading and rewriting it on every run",
+    "pip cache uses ignored .venv/cache/pip by default",
+    "Installer checks that PyTorch is a CPU-only build",
+    "Manifest updated only for changed installer and new dependency lock"
+  ],
+  "not_run": [
+    "model training",
+    "PHM dataset download/audit",
+    "application acceptance tests: no implementation exists yet",
+    "fresh-task restoration after publication"
+  ],
+  "next_step": "Publish the prepared environment, validate restoration in a new task, then begin the separately authorized implementation/data stages."
+}

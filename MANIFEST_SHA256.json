@@ -20,5 +20,6 @@
   "references/Original_Springer_AI_DT.pdf": "071823f5dc0b26a8b0ebc9fb62b87eaa809ab394c11d973f6efef7b23f40af4c",
   "references/SOURCES.md": "129c653a29928c0dbc57603f91928b365a081991023fe067dd9073e05cfca30c",
   "scripts/check_environment.py": "36308670eaaf5159a0eee3327d4198435d699a914bdd3942f3e71258be281c89",
-  "scripts/cloud_install.sh": "d43229b90b4d012822f0c126ec2f1946ec0e0070bf0b8f4106b0ee45f62faba8"
+  "scripts/cloud_install.sh": "cde6c2560f0365745940b0617b6f8f8f5cf6c79d020cba419a916c33eeb243fb",
+  "requirements.cloud.lock.txt": "d0195ba0551d27a9e2c62dc8036bc5d6e9bc5ca07c2f5880d8023a777d54008d"
 }
