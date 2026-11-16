@@ -1,0 +1,23 @@
+{
+  "recorded_at_utc": "2026-11-16T09:36:50.335798+00:00",
+  "repository": "VanhPham123/cnc-ai-dt-mini",
+  "commit": "d9ebed4a97cac0817a7a6fd59a692bb8600a7409",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "os_cpu_count": 5,
+  "cpu_quota": "400000 100000",
+  "memory_limit_bytes": 34359738368,
+  "disk_free_bytes": 64132829184,
+  "device": "cpu",
+  "torch_cuda_build": null,
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "matplotlib": "3.11.2",
+    "streamlit": "1.67.0",
+    "pytest": "9.2.0"
+  }
+}
