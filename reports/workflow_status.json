@@ -1,6 +1,6 @@
 {
-  "recorded_at_utc": "2026-11-17T02:05:53.860250+00:00",
-  "status": "PHM replay, formulas, illustrative wear scan/heart milling and retrospective learning comparison complete",
+  "recorded_at_utc": "2026-11-17T02:09:23.574829+00:00",
+  "status": "Real PHM replay, formulas, illustrative wear inspection and heart groove, input metadata and retrospective comparison complete",
   "blocker": null,
   "dataset_kind": "PHM2010",
   "data_downloaded": true,
@@ -52,5 +52,8 @@
   "interactive_validation": "reports/interactive_validation.json",
   "retrospective_comparison": "reports/training_comparison.json",
   "paper_aj_raw_data_available": false,
-  "training_performed_for_this_ui_milestone": false
+  "training_performed_for_this_ui_milestone": false,
+  "restoration_bundle": "artifacts/cnc-formulas-heart-learning.zip",
+  "new_training_in_this_ui_milestone": false,
+  "offline_html_sha256": "b8b9f7695398693de369c8c319a79146bd4239f76dffa1b804215963debca567"
 }
