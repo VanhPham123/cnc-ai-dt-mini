@@ -55,12 +55,12 @@ Chưa liveCNC/camera/closedloop/FEM/RUL; không tái lập chính xác bài Spri
 - Chi tiết docs/10_FORMULAS_WEAR_HEART.md, docs/11_INPUTS_COMPARISON.md, reports/training_comparison.json.
 
 ## Kiểm tra và bàn giao mốc mới
-- Toàn suite73tests đạt (9.56s); reports/software_tests.xml và software_validation.json. Frozen common.py/training.py/model.py/features.py vẫn byte-identical d761930.
+- Toàn suite73tests đạt (9.83s); reports/software_tests.xml và software_validation.json. Frozen common.py/training.py/model.py/features.py vẫn byte-identical d761930.
 - Native bản HTML đủ315cut/306prediction; cut1 không sai số, cut10 n218978/FxyRMS8.506N, cut315 MAE44.441882/RMSE69.357611µm. Đồ thị trước/sau chỉ hiện đến mốc đang phát; bảng A–J10hàng đúng0.084mm/răng tạiA.
 - Lệnh đã chạy: `.venv/bin/python scripts/export_comparison.py --output artifacts/comparison --overwrite`; `.venv/bin/python scripts/export_3d.py --output artifacts/cnc3d-formulas-heart-learning.html`; pytest theo README. Không huấn luyện mới.
-- HTML mới artifacts/cnc3d-formulas-heart-learning.html,1263595byte,SHA256 d11db3dac464ae1f36732130e85c3aa5f3b36298e4e21559fcb655117517d125, tự chứa thư viện/số liệu; không raw waveform/Python/mạng để xem. Có manifest SHA256.
+- HTML mới artifacts/cnc3d-formulas-heart-learning.html,1263974byte,SHA256 b8b9f7695398693de369c8c319a79146bd4239f76dffa1b804215963debca567, tự chứa thư viện/số liệu; không raw waveform/Python/mạng để xem. Có manifest SHA256. Trong iframe cloud chỉ có snapshot, ô sai số ghi rõ cut hiện tại; lịch sử toàn phần ở bộ phát bên ngoài.
 - ZIP khôi phục artifacts/cnc-formulas-heart-learning.zip dùng scripts/cnc.py export sau khi track source; không raw/.venv/secrets. Nguồn Git và dữ liệu/cache/checkpoint là hai phần lưu trữ khác nhau. Tải artifact trước khi kết thúc vì tiến trình/tệp không được bảo đảm sống qua task.
-- Mốc dữ liệu48f4aa7 và CNC3D1135fa0 đã push trên nhánh tiền nhiệm; xác nhận push nhánh mới trong bàn giao sau khi lưu commit.
+- Mốc dữ liệu48f4aa7 và CNC3D1135fa0 đã push trên nhánh tiền nhiệm. Mốc tính năng e43846358f29c10b723aa7d3b312d26234db42fc đã push thành công lên feature/formulas-wear-heart; git ls-remote khớp SHA. Báo cáo git_persistence.json ghi lại commit triển khai được xác nhận; các cập nhật tài liệu bàn giao theo sau.
 
 ## Tiếp theo
 Mở HTML offline để trình diễn; xem README để khôi phục UI Python từ ZIP. Muốn huấn luyện A–J cần thu nhận tín hiệu và nhãn gốc, xác minh schema/đơn vị và thiết kế split mới trước. Muốn mô phỏng cắt vật lý/camera thật cần dữ liệu, hình học và mô hình bổ sung; phần hiện tại chưa xác minh những khả năng đó.

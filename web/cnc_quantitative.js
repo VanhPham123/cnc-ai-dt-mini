@@ -40,7 +40,9 @@ function initQuantitativePanel(ctx) {
   document.getElementById("qFxy").textContent=fmt(d.force_summary?.Fxy_N?.rms)+(Number.isFinite(d.force_summary?.Fxy_N?.rms)?" N RMS":"");
   document.getElementById("formulaSampleCount").textContent="N mẫu raw trong cut: "+fmt(value.n_samples)+"; không phải số điểm preview.";
   document.getElementById("qStdNote").textContent=value.std_from_moments?"Suy từ √max(RMS²−μ²,0), chịu roundoff summary; đơn vị N.":"PDF tr.18 Eq3; std đã cache, ddof=0, đơn vị N.";
-  document.getElementById("qMetricsCount").textContent="PDF tr.32 Eq20 · M="+value.n_metrics+" cut đủ prediction/reference; loại warmup.";
+  document.getElementById("qMae").parentElement.querySelector("h4").textContent=seq.length?"MAE phần đã phát":"MAE cut hiện tại";
+  document.getElementById("qRmse").parentElement.querySelector("h4").textContent=seq.length?"RMSE phần đã phát":"RMSE cut hiện tại";
+  document.getElementById("qMetricsCount").textContent="PDF tr.32 Eq20 · M="+value.n_metrics+" cut đủ prediction/reference; loại warmup."+(seq.length?"":" Chỉ snapshot hiện tại; sai số lịch sử ở giao diện bên ngoài.");
   document.getElementById("qCurrentError").textContent="Sai số tại cut đang xem (AI − reference): "+fmt(value.current_error)+(value.current_error===null?"":" µm")+". Công thức đặc trưng không tự tính trực tiếp ra wear.";
   window.__CNC_QUANTITATIVE__={channel,...value};
  }

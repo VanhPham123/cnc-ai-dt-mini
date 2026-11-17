@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-11-17T02:05:54.158899+00:00",
+  "recorded_at_utc": "2026-11-17T02:08:21.647407+00:00",
   "purpose": "Software validation; PHM experiment metrics separately in experiment_actual.json",
   "tests": 73,
   "failures": 0,
@@ -37,7 +37,7 @@
     "web/cnc_dataset.js": "e4f6c9092415383ea115d54b36b71c62937e1057ade064a08e0553baf80fbfb9",
     "web/cnc_integration.js": "7fdd95dec39aa8917f22528273182cdcb2a49085d9f5f89dd83ddcdc7dbb8e7d",
     "web/cnc_process.js": "d17421e1dd80f52997d11bb1e2a734d791a2ce7807bf346ea7fd15ec31b328e7",
-    "web/cnc_quantitative.js": "97df850296665131c8aa70935f2bde5b6693ae1471cecc562a75df0a7de7cbf9",
+    "web/cnc_quantitative.js": "6e101c47f923a04c5de9a4eabd80201d197d6b6058fb8a35d5be7d625e8f08b8",
     "web/cnc_scene.html": "f43daefb69f5c18817f462638e1795673a930f8cbb9c2c1be2f94ce5850b2deb",
     "web/cnc_scene.js": "6bc77aa3aed602cd9bdf3f80d550feb7cc3162693c5778d7391b1f3e0f4ef833",
     "web/cnc_sequence.js": "c9e5b4c8040553067bcc63b2f31838d853144a260cf69a9c8ebaf84f53e5a401"
