@@ -20,6 +20,7 @@ from cncdt.model import frozen_predictor
 from cncdt.twin import Event, ToolTwin
 from cncdt.scene import scene_html
 from cncdt.telemetry import empty_scene, force_snapshot
+from cncdt.comparison import build_comparison
 
 st.set_page_config(page_title="Phòng thí nghiệm CNC 3D", page_icon="⚙️", layout="wide")
 st.title("Phòng thí nghiệm CNC 3D")
@@ -61,6 +62,11 @@ def cached_force(prepared, raw, cutter_id, cut_id, dataset_id, is_fixture):
     return force_snapshot(prepared, raw, cutter_id, cut_id, fixture=is_fixture)
 
 
+@st.cache_data(show_spinner=False, max_entries=3)
+def cached_comparison(prepared, run_dir, predictions_digest, is_fixture):
+    return build_comparison(prepared, run_dir, fixture=is_fixture)
+
+
 def show_scene(manifest=None, record=None, index=None, estimate=None, reference=None):
     if manifest is not None and record is not None and index is not None:
         cut_id = int(record["cut_ids"][index])
@@ -73,6 +79,12 @@ def show_scene(manifest=None, record=None, index=None, estimate=None, reference=
         payload["reference_wear_um"] = reference
     else:
         payload = empty_scene("Hình học và chuyển động máy chỉ minh họa. Chưa phát dữ liệu; không tạo thông số lực giả.")
+    if manifest is not None and cutter == "c6" and (Path(run_path)/"evaluation/predictions.csv").exists():
+        try:
+            payload["training_comparison"] = cached_comparison(
+                prepared_path,run_path,sha256(Path(run_path)/"evaluation/predictions.csv"),fixture)
+        except (ValueError, OSError, KeyError) as error:
+            payload["source_note"] += f" Chưa dùng so sánh chưa xác minh: {error}"
     components.html(scene_html(payload), height=850, scrolling=True)
 
 

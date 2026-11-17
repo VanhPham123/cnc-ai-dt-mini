@@ -1,7 +1,7 @@
-# Trạng thái hiện tại — CNC 3D / PHM replay
+# Trạng thái hiện tại — Công thức, quét mòn, trái tim và dữ liệu đầu vào
 
 ## Phạm vi
-Repository VanhPham123/cnc-ai-dt-mini; nhánh feature/cnc-3d-viewer, kế thừa feature/cnc-replay/d761930. Người dùng yêu cầu mở rộng thêm CNC3D và popup Fx/Fy/Fz/Fxy; chưa có CAD nên geometry tự dựng. Không thay phương pháp/split/target hoặc mô phỏng vật lý.
+Repository VanhPham123/cnc-ai-dt-mini; nhánh feature/formulas-wear-heart, kế thừa feature/cnc-3d-viewer/1135fa0 và feature/cnc-replay/d761930. Giao diện có CNC3D, lực, công thức, quét dao minh họa, cắt rãnh trái tim/thay phôi và so sánh trước/sau học trọng số. Geometry tự dựng. Không thay phương pháp/split/target hoặc checkpoint đã đóng băng. Không Publish môi trường.
 
 ## M0 — cloud
 Python3.12.14, PyTorch2.15.0+cpu, quota4CPU/RAM32GiB. Sau Publish, filedn.eu đã được phép và actual range GET trả206/applicationzip/ZIPsignature. Không cần GitHub token/API key mới. Không Publish tự động.
@@ -39,6 +39,28 @@ Python3.12.14, PyTorch2.15.0+cpu, quota4CPU/RAM32GiB. Sau Publish, filedn.eu đ�
 README.md/docs09 có cách xem và nguồn; web/vendor lưu Three.jsMIT/SRI. reports/index.html là báo cáo thật, sẽ tái tạo từ frozen metrics; ảnh3D/HTML/gói artifacts không raw sẽ xuất để tải xuống. Không Git raw/.venv/checkpoint/secrets.
 Chưa liveCNC/camera/closedloop/FEM/RUL; không tái lập chính xác bài Springer hoặc dùng33.17/119.36µm làm kếtquảnhóm. Geometry/motion/relative dimensions chỉ minh họa, không thông số vận hành.
 
+## M7 — công thức, quét mòn và phôi trái tim (17/11/2026)
+- PDF tải lên trùng byte bản references; SHA256 cc56349a76911244dfa7afa5ea19a43ddc7cf05dc408a4a54067126711202266. Không sửa PDF/tài liệu đặc tả ban đầu.
+- Giao diện hiển thị mean/std/RMS/P2P, FxyRMS, crest_abs, MAE/RMSE phần đã phát, N mẫu thực trong cut và số cut đủ prediction/reference. Chỉ dùng thống kê đã audit hoặc raw đã kiểm SHA. Crest tuyệt đối được ghi là biến thể khác Eq8; không suy mean/min/max Fxy từ thống kê từng trục.
+- Nút Nhãn chi tiết mở mô hình dao phóng to và hiệu ứng quét; mỗi click tiến 1/5/10 cut đã ghi, mặc định10. Hình dùng reference ưu tiên, thiếu mới dùng AI; hiển thị nguồn. Hệ số4×/biến dạng là minh họa, không camera đo mới hoặc luật mòn theo click.
+- Hoạt cảnh18s di chuyển dao theo đường trái tim, hạ ô phôi thành rãnh (không cắt rời);52×38ô,636ô tác động khi hoàn tất. Thay phôi chỉ sau hoàn tất, có lịch sử và không đổi cut/wear PHM.
+- Native Chromium/WebGL kiểm pause/resume, kết thúc, chặn thay phôi sớm, thay qua hai chu kỳ; scan cut20→261 cho biến dạng tăng theo wear thực đã ghi. Không JSerror/không request ngoài. Bằng chứng reports/interactive_validation.json, ảnh artifacts/preview/.
+
+## M8 — đầu vào và so sánh trước/sau học
+- Bảng kênh/đơn vị/số cut/số mẫu/split/49features/window10/provenance PHM có trong giao diện. Nhãn không là đầu vào dự đoán.
+- configs/paper_aj.json chép đúng Bảng3 A–J của bài DOI10.1007/s10845-025-02606-4, đối chiếu PDF gốc trang tạp chí1502. Springer trực tiếp bị proxy403; dùng PDF gốc trong references. Chưa có tín hiệu thô/nhãn A–J. Bảng tham số không được biến thành dữ liệu huấn luyện hoặc lực PHM.
+- So sánh hồi cứu cùng306cửa sổ C6: epoch0 seed42, scalerC1 cố định có MAE132.4985/RMSE137.9116µm; LSTM đã học44.4419/69.3576µm; Ridge5.7666/7.5009µm. Giữ3dự đoán âm epoch0, không clip.
+- C6 đã được mở trước tính năng mới này: không coi là test độc lập mới, không tune/fit/huấn luyện lại bằng C6. Kiến trúc/scaler đã chọn được giữ nguyên; epoch0 không có nghĩa toàn bộ hệ thống chưa đọc dữ liệu.
+- comparison.py cô lập RNG khi tái tạo epoch0; chỉ đọc checkpoint/kết quả đóng băng đã xác minh. Checkpoint99c4b749a81639183bd0d30fa000fc23f4b39f62575e1b9ff77cf27e7d4511ff và predictions68ba769a083cbde1ec284a3f19f8c5591bf54270f2adabb8f11e5df0eb4d186d giữ nguyên.
+- Chi tiết docs/10_FORMULAS_WEAR_HEART.md, docs/11_INPUTS_COMPARISON.md, reports/training_comparison.json.
+
+## Kiểm tra và bàn giao mốc mới
+- Toàn suite73tests đạt (9.56s); reports/software_tests.xml và software_validation.json. Frozen common.py/training.py/model.py/features.py vẫn byte-identical d761930.
+- Native bản HTML đủ315cut/306prediction; cut1 không sai số, cut10 n218978/FxyRMS8.506N, cut315 MAE44.441882/RMSE69.357611µm. Đồ thị trước/sau chỉ hiện đến mốc đang phát; bảng A–J10hàng đúng0.084mm/răng tạiA.
+- Lệnh đã chạy: `.venv/bin/python scripts/export_comparison.py --output artifacts/comparison --overwrite`; `.venv/bin/python scripts/export_3d.py --output artifacts/cnc3d-formulas-heart-learning.html`; pytest theo README. Không huấn luyện mới.
+- HTML mới artifacts/cnc3d-formulas-heart-learning.html,1263595byte,SHA256 d11db3dac464ae1f36732130e85c3aa5f3b36298e4e21559fcb655117517d125, tự chứa thư viện/số liệu; không raw waveform/Python/mạng để xem. Có manifest SHA256.
+- ZIP khôi phục artifacts/cnc-formulas-heart-learning.zip dùng scripts/cnc.py export sau khi track source; không raw/.venv/secrets. Nguồn Git và dữ liệu/cache/checkpoint là hai phần lưu trữ khác nhau. Tải artifact trước khi kết thúc vì tiến trình/tệp không được bảo đảm sống qua task.
+- Mốc dữ liệu48f4aa7 và CNC3D1135fa0 đã push trên nhánh tiền nhiệm; xác nhận push nhánh mới trong bàn giao sau khi lưu commit.
+
 ## Tiếp theo
-Bản offline315cut đã kiểm native Play/Pause/Step/Reset/slider, giữcamera, warmup9cut, kếtthúctựdừng; zeroJSerrors/zeroexternalrequests. Toàn suite65tests đạt. HTML artifacts/cnc3d-offline.html có315cut/306frozenpredictions, khôngrawwaveform, cóSHA256sidecar. Mã/kếtquả trên feature/cnc-3d-viewer; milestonedata48f4aa7 đãpush, milestone3D sẽverifyremoteSHA. Không Publish.
-Lệnh tái tạo HTML: .venv/bin/python scripts/export_3d.py (thêm --overwrite khi cố ý thay tệp đã có). ZIPkhôiphục dùng scripts/cnc.py export, khôngraw/.venv/secrets. Các tiến trình không bảo đảm sống qua task; tải artifact trước khi kết thúc.
+Mở HTML offline để trình diễn; xem README để khôi phục UI Python từ ZIP. Muốn huấn luyện A–J cần thu nhận tín hiệu và nhãn gốc, xác minh schema/đơn vị và thiết kế split mới trước. Muốn mô phỏng cắt vật lý/camera thật cần dữ liệu, hình học và mô hình bổ sung; phần hiện tại chưa xác minh những khả năng đó.

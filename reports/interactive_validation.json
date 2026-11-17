@@ -1,0 +1,145 @@
+{
+  "initial_warmup_has_no_metrics": true,
+  "cut10_force_summary": {
+    "channel": "Fx_N",
+    "mean": 3.3742990493774414,
+    "rms": 4.688591003417969,
+    "std": 3.2553021907806396,
+    "p2p": 19.167999267578125,
+    "crest_abs": 3.018390655517578,
+    "max": 14.152000427246094,
+    "n_samples": 218978,
+    "std_from_moments": false,
+    "n_metrics": 1,
+    "mae": 7.931212553870452,
+    "rmse": 7.931212553870452,
+    "current_error": -7.931212553870452
+  },
+  "paper_aj_metadata_only": true,
+  "final_metrics": {
+    "channel": "Fx_N",
+    "mean": 19.749731063842773,
+    "rms": 54.39568328857422,
+    "std": 50.683712005615234,
+    "p2p": 201.4320068359375,
+    "crest_abs": 2.3711440563201904,
+    "max": 128.97999572753906,
+    "n_samples": 218837,
+    "std_from_moments": false,
+    "n_metrics": 306,
+    "mae": 44.44188200313791,
+    "rmse": 69.35761090605607,
+    "current_error": -155.8864553152181
+  },
+  "comparison_display_rows": [
+    "Epoch 0\t306\t132,5\t137,91",
+    "Sau train C1\t306\t44,44\t69,36"
+  ],
+  "inspection": {
+    "early": {
+      "visible": true,
+      "scan_count": 1,
+      "wear_um": 77.53462772333333,
+      "wear_source": "measured_reference",
+      "visual_level": 0.31013851089333333,
+      "illustrative": true,
+      "cut_id": 20,
+      "cutter_id": "c6",
+      "measured_reference_um": 77.53462772333333,
+      "ai_estimate_um": 58.409690856933594,
+      "visual_gain": 4,
+      "visual_scale_note": "Biến dạng phóng đại trên hình học tương đối; không theo kích thước vùng mòn µm thực.",
+      "scan_active": true
+    },
+    "later": {
+      "visible": true,
+      "scan_count": 2,
+      "wear_um": 178.07245163333334,
+      "wear_source": "measured_reference",
+      "visual_level": 0.7122898065333334,
+      "illustrative": true,
+      "cut_id": 261,
+      "cutter_id": "c6",
+      "measured_reference_um": 178.07245163333334,
+      "ai_estimate_um": 57.729434967041016,
+      "visual_gain": 4,
+      "visual_scale_note": "Biến dạng phóng đại trên hình học tương đối; không theo kích thước vùng mòn µm thực.",
+      "scan_active": true
+    },
+    "recorded_cut_advance_only": true
+  },
+  "heart_process": {
+    "completed_first_stock": {
+      "status": "completed",
+      "progress": 1,
+      "stock_id": 1,
+      "removed_cell_count": 636,
+      "total_cells": 1976,
+      "completed": true,
+      "history": [],
+      "inspection": {
+        "visible": false,
+        "scan_count": 2,
+        "wear_um": 178.07245163333334,
+        "wear_source": "measured_reference",
+        "visual_level": 0.7122898065333334,
+        "illustrative": true,
+        "cut_id": 261,
+        "cutter_id": "c6",
+        "measured_reference_um": 178.07245163333334,
+        "ai_estimate_um": 57.729434967041016,
+        "visual_gain": 4,
+        "visual_scale_note": "Biến dạng phóng đại trên hình học tương đối; không theo kích thước vùng mòn µm thực.",
+        "scan_active": false
+      },
+      "illustrative_motion": true,
+      "physical_volume_computed": false,
+      "stock_instanced_mesh_count": 1,
+      "stock_surface_height_full": 0.43,
+      "stock_surface_height_groove": 0.105,
+      "disposed": false
+    },
+    "fresh_second_stock": {
+      "status": "idle",
+      "progress": 0,
+      "stock_id": 2,
+      "removed_cell_count": 0,
+      "total_cells": 1976,
+      "completed": false,
+      "history": [
+        {
+          "stock_id": 1,
+          "path_name": "heart",
+          "removed_cell_count": 636,
+          "completed": true,
+          "illustrative": true
+        }
+      ],
+      "inspection": {
+        "visible": false,
+        "scan_count": 2,
+        "wear_um": 178.07245163333334,
+        "wear_source": "measured_reference",
+        "visual_level": 0.7122898065333334,
+        "illustrative": true,
+        "cut_id": 261,
+        "cutter_id": "c6",
+        "measured_reference_um": 178.07245163333334,
+        "ai_estimate_um": 57.729434967041016,
+        "visual_gain": 4,
+        "visual_scale_note": "Biến dạng phóng đại trên hình học tương đối; không theo kích thước vùng mòn µm thực.",
+        "scan_active": false
+      },
+      "illustrative_motion": true,
+      "physical_volume_computed": false,
+      "stock_instanced_mesh_count": 1,
+      "stock_surface_height_full": 0.43,
+      "stock_surface_height_groove": 0.105,
+      "disposed": false
+    },
+    "second_cycle_replacement_passed": true,
+    "phm_cut_unchanged_during_milling": true
+  },
+  "javascript_errors": [],
+  "external_requests": []
+}

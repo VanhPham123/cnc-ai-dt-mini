@@ -23,8 +23,15 @@ def _number(value, name):
 def _summary(summary):
     summary = summary or {}
     return {channel: {key: _number((summary.get(channel) or {}).get(key), f"{channel}.{key}")
-                      for key in ("mean", "rms", "min", "max")}
+                      for key in ("mean", "rms", "min", "max", "std", "p2p", "crest_abs")}
             for channel in CHANNELS}
+
+
+def _sample_count(value):
+    value = _number(value, "n_samples")
+    if value is not None and (value < 1 or value != int(value)):
+        raise ValueError("n_samples phải nguyên dương hoặc None.")
+    return value
 
 
 def scene_html(payload: dict | None = None) -> str:
@@ -61,10 +68,12 @@ def scene_html(payload: dict | None = None) -> str:
             raise ValueError("cut_sequence.cut_id phải nguyên dương, duy nhất và tăng dần.")
         previous_cut = cut_id
         sequence.append({"cut_id": int(cut_id), "force_summary": _summary(row.get("force_summary")),
+                         "n_samples": _sample_count(row.get("n_samples")),
                          "estimated_wear_um": _number(row.get("estimated_wear_um"), "estimated_wear_um"),
                          "reference_wear_um": _number(row.get("reference_wear_um"), "reference_wear_um")})
     clean = {"mode": mode, "cutter_id": str(payload.get("cutter_id") or "—")[:100],
              "cut_id": _number(payload.get("cut_id"), "cut_id"),
+             "n_samples": _sample_count(payload.get("n_samples",payload.get("n_raw_samples"))),
              "force_summary": values, "waveform": normalized, "cut_sequence": sequence,
              "sample_rate_hz": _number(payload.get("sample_rate_hz"), "sample_rate_hz"),
              "estimated_wear_um": _number(payload.get("estimated_wear_um"), "estimated_wear_um"),
@@ -76,7 +85,19 @@ def scene_html(payload: dict | None = None) -> str:
     encoded = encoded.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     library = base64.b64encode((ROOT/"web/vendor/three.module.min.js").read_bytes()).decode()
     template = (ROOT/"web/cnc_scene.html").read_text()
-    application = (ROOT/"web/cnc_scene.js").read_text()+"\n"+(ROOT/"web/cnc_sequence.js").read_text()
+    comparison = payload.get("training_comparison")
+    if comparison is not None:
+        if not isinstance(comparison, dict) or len(comparison.get("sequence", [])) > 500:
+            raise ValueError("training_comparison phải là metadata và tối đa 500 cut.")
+        clean["training_comparison"] = comparison
+        # Re-encode after attaching optional comparison metadata.
+        encoded = json.dumps(clean, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        encoded = encoded.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+    files = ["cnc_scene.js", "cnc_sequence.js", "cnc_quantitative.js", "cnc_process.js"]
+    if (ROOT/"web/cnc_dataset.js").exists():
+        files.append("cnc_dataset.js")
+    files.append("cnc_integration.js")
+    application = "\n".join((ROOT/"web"/name).read_text() for name in files)
     # Fill executable slots first; payload strings that resemble a template
     # marker must remain inert user data.
     return template.replace(

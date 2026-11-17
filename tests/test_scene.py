@@ -104,3 +104,26 @@ def test_optional_cut_sequence_preserves_prerecorded_values_and_warmup():
 def test_invalid_cut_sequence_rejected(sequence):
     with pytest.raises(ValueError):
         scene_html({"cut_sequence": sequence})
+
+
+def test_quantitative_summary_preserves_sample_count_and_cached_statistics():
+    summary = {"Fx_N": {"std": 4., "p2p": 8., "crest_abs": 1.4}}
+    value = payload_from_html(scene_html({"n_samples": 250000, "force_summary": summary,
+        "cut_sequence": [{"cut_id": 1, "n_samples": 200000, "force_summary": summary}]}))
+    assert value["n_samples"] == 250000
+    assert value["cut_sequence"][0]["n_samples"] == 200000
+    assert value["force_summary"]["Fx_N"]["std"] == 4.
+    assert value["force_summary"]["Fx_N"]["p2p"] == 8.
+    assert value["force_summary"]["Fx_N"]["crest_abs"] == 1.4
+    for count in (0, -1, 1.5, True):
+        with pytest.raises(ValueError):
+            scene_html({"n_samples": count})
+
+
+def test_comparison_remains_inert_data_and_rejects_nonfinite_numbers():
+    raw = "</script><img src=x onerror=alert(1)>"
+    html = scene_html({"training_comparison": {"notice": raw, "sequence": []}})
+    assert raw not in html
+    assert payload_from_html(html)["training_comparison"]["notice"] == raw
+    with pytest.raises(ValueError):
+        scene_html({"training_comparison": {"sequence": [{"untrained_um": float("nan")}]}})

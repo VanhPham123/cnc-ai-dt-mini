@@ -33,8 +33,9 @@ def force_snapshot(prepared, raw_root, cutter_id, cut_id, *, fixture=False, max_
     row = int(positions[0])
     vector = record["X"][row]
     summary = {
-        name: {"mean": float(vector[i*7]), "rms": float(vector[i*7+2]),
-               "min": float(vector[i*7+4]), "max": float(vector[i*7+3])}
+        name: {"mean": float(vector[i*7]), "std": float(vector[i*7+1]), "rms": float(vector[i*7+2]),
+               "min": float(vector[i*7+4]), "max": float(vector[i*7+3]),
+               "p2p": float(vector[i*7+5]), "crest_abs": float(vector[i*7+6])}
         for i, name in enumerate(("Fx_N", "Fy_N", "Fz_N"))
     }
     payload = {"mode": manifest["dataset_kind"], "cutter_id": cutter_id, "cut_id": int(cut_id),
@@ -60,6 +61,7 @@ def force_snapshot(prepared, raw_root, cutter_id, cut_id, *, fixture=False, max_
         raise ValueError("Hash raw đã đổi; không hiển thị như tín hiệu đã audit.")
     with np.load(Path(prepared)/(cutter_id+".npz"), allow_pickle=False) as cache:
         n_rows = int(cache["rows"][row])
+    payload["n_samples"] = n_rows
     indices = np.unique(np.linspace(0, n_rows-1, min(max_points, n_rows), dtype=int))
     offset, count = 0, 0
     fxy_sum, fxy_squares, fxy_min, fxy_max = 0., 0., np.inf, -np.inf
@@ -84,7 +86,10 @@ def force_snapshot(prepared, raw_root, cutter_id, cut_id, *, fixture=False, max_
     if count != n_rows or len(waveform) != len(indices):
         raise ValueError("Số mẫu raw khác cache đã audit.")
     payload["force_summary"]["Fxy_N"] = {"mean": fxy_sum/count, "rms": float(np.sqrt(fxy_squares/count)),
-                                        "min": fxy_min, "max": fxy_max}
+                                        "min": fxy_min, "max": fxy_max,
+                                        "std": float(np.sqrt(max(fxy_squares/count-(fxy_sum/count)**2,0))),
+                                        "p2p": fxy_max-fxy_min,
+                                        "crest_abs": fxy_max/(np.sqrt(fxy_squares/count)+1e-12)}
     payload["waveform"] = waveform
     payload["raw_sha256"] = expected
     payload["n_raw_samples"] = count

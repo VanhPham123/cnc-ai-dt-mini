@@ -1,6 +1,6 @@
 {
-  "recorded_at_utc": "2026-11-16T15:57:23.393629+00:00",
-  "status": "Real PHM audit, experiment and 3D replay complete",
+  "recorded_at_utc": "2026-11-17T02:05:53.860250+00:00",
+  "status": "PHM replay, formulas, illustrative wear scan/heart milling and retrospective learning comparison complete",
   "blocker": null,
   "dataset_kind": "PHM2010",
   "data_downloaded": true,
@@ -44,7 +44,13 @@
     "predictions_sha256": "68ba769a083cbde1ec284a3f19f8c5591bf54270f2adabb8f11e5df0eb4d186d",
     "notice": "PHM mirror data; no equivalence claim to Springer experiments"
   },
-  "offline_html": "artifacts/cnc3d-offline.html",
+  "offline_html": "artifacts/cnc3d-formulas-heart-learning.html",
   "geometry_and_motion": "illustrative_only",
-  "public_hosting_verified": false
+  "public_hosting_verified": false,
+  "branch": "feature/formulas-wear-heart",
+  "software_tests_passed": 73,
+  "interactive_validation": "reports/interactive_validation.json",
+  "retrospective_comparison": "reports/training_comparison.json",
+  "paper_aj_raw_data_available": false,
+  "training_performed_for_this_ui_milestone": false
 }

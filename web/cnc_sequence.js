@@ -35,8 +35,9 @@ function applyCut(index){
  sequenceIndex=Math.max(0,Math.min(sequence.length-1,index));Object.assign(data,sequence[sequenceIndex]);
  $("cut").textContent=format(data.cut_id);$("aiWear").textContent=format(data.estimated_wear_um);$("refWear").textContent=format(data.reference_wear_um);
  $("cutSlider").value=String(sequenceIndex);$("sequencePosition").textContent=(sequenceIndex+1)+"/"+sequence.length+" cut";
+ data.n_samples=sequence[sequenceIndex].n_samples??null;
  $("dataPlay").disabled=sequenceIndex===sequence.length-1;$("dataStep").disabled=sequenceIndex===sequence.length-1;
- updateForces();drawChart();replayState();
+ updateForces();drawChart();replayState();window.__CNC_DATA_CHANGED__?.();
 }
 function pauseSequence(){
  sequencePlaying=false;if(sequenceTimer!==null)clearInterval(sequenceTimer);sequenceTimer=null;

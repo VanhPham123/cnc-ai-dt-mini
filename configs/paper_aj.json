@@ -1,0 +1,31 @@
+{
+  "title": "Bảng 3 — điều kiện thí nghiệm A–J trong bài báo tham khảo",
+  "doi": "10.1007/s10845-025-02606-4",
+  "url": "https://link.springer.com/article/10.1007/s10845-025-02606-4",
+  "local_source": "references/Original_Springer_AI_DT.pdf",
+  "local_source_sha256": "071823f5dc0b26a8b0ebc9fb62b87eaa809ab394c11d973f6efef7b23f40af4c",
+  "source_location": "Table 3, journal page 1502",
+  "verification": "Đối chiếu bảng 3 trong PDF gốc lưu tại repository và bảng người dùng cung cấp. Truy cập trực tiếp Springer bị proxy trả HTTP 403 trong phiên này.",
+  "data_status": "Chỉ có tham số điều kiện cắt; chưa có tín hiệu thô và nhãn mòn từng lượt A–J. Không dùng bảng này để huấn luyện hoặc tính sai số dự đoán.",
+  "columns": [
+    {"key": "test", "label": "Thử nghiệm", "unit": ""},
+    {"key": "Vc", "label": "Vc", "unit": "m/phút"},
+    {"key": "fz", "label": "fz", "unit": "mm/răng"},
+    {"key": "n", "label": "n", "unit": "vòng/phút"},
+    {"key": "Vf", "label": "Vf", "unit": "mm/phút"},
+    {"key": "ae", "label": "ae", "unit": "mm"},
+    {"key": "ap", "label": "ap", "unit": "mm"}
+  ],
+  "rows": [
+    {"test": "A", "Vc": 130, "fz": 0.084, "n": 2586, "Vf": 1086, "ae": 1.6, "ap": 20},
+    {"test": "B", "Vc": 140, "fz": 0.075, "n": 2785, "Vf": 1044, "ae": 1.6, "ap": 20},
+    {"test": "C", "Vc": 150, "fz": 0.069, "n": 2984, "Vf": 1034, "ae": 4, "ap": 20},
+    {"test": "D", "Vc": 130, "fz": 0.075, "n": 2586, "Vf": 970, "ae": 1.6, "ap": 20},
+    {"test": "E", "Vc": 140, "fz": 0.075, "n": 2785, "Vf": 1044, "ae": 3.2, "ap": 20},
+    {"test": "F", "Vc": 150, "fz": 0.084, "n": 2984, "Vf": 1254, "ae": 2.4, "ap": 20},
+    {"test": "G", "Vc": 140, "fz": 0.069, "n": 2785, "Vf": 965, "ae": 4, "ap": 20},
+    {"test": "H", "Vc": 130, "fz": 0.069, "n": 2586, "Vf": 896, "ae": 4, "ap": 20},
+    {"test": "I", "Vc": 140, "fz": 0.075, "n": 2785, "Vf": 1044, "ae": 3.2, "ap": 20},
+    {"test": "J", "Vc": 150, "fz": 0.100, "n": 2984, "Vf": 1492, "ae": 1.6, "ap": 20}
+  ]
+}

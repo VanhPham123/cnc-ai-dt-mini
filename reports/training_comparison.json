@@ -1,0 +1,43 @@
+{
+  "scope": "retrospective_illustration_already_opened_c6",
+  "notice": "C6 đã được đánh giá trước khi bổ sung minh họa này. Đây không phải lần test độc lập mới và không được dùng để chọn mô hình hoặc điều chỉnh tham số.",
+  "binding": {
+    "dataset_fingerprint": "2cc61993f08ff092f2a70494dc816b121a20b15c00d8c479e3ecccaeb9aa80c1",
+    "selection_sha256": "a552ba0e78c9b5f5addf2f9b2155285ad3f28dcddc7908cc74a12714bad7a6ad",
+    "checkpoint_sha256": "99c4b749a81639183bd0d30fa000fc23f4b39f62575e1b9ff77cf27e7d4511ff",
+    "original_predictions_sha256": "68ba769a083cbde1ec284a3f19f8c5591bf54270f2adabb8f11e5df0eb4d186d",
+    "scaler_fingerprint": "9c4051ceebdebebb6bc0c0c2abca24fc8747620c4a114689e197660ddd00077c",
+    "initial_weights_sha256": "ba04f3be5df9b5f85dce6d9e1a03722d0f8d54e1caf8e91a3a567ebe2e318065",
+    "seed": 42,
+    "candidate": {
+      "id": "medium",
+      "hidden": 64,
+      "fc": 32,
+      "dropout": 0.1,
+      "batch_size": 16
+    },
+    "trained_best_epoch": 32
+  },
+  "metrics": {
+    "untrained": {
+      "n_samples": 306,
+      "mae_um": 132.4985436252071,
+      "rmse_um": 137.91164158572764,
+      "negative_predictions": 3
+    },
+    "trained": {
+      "n_samples": 306,
+      "mae_um": 44.441882003137934,
+      "rmse_um": 69.35761090605608,
+      "negative_predictions": 0
+    },
+    "ridge": {
+      "n_samples": 306,
+      "mae_um": 5.766599792235787,
+      "rmse_um": 7.500928082090053,
+      "negative_predictions": 0
+    }
+  },
+  "metrics_scope": "Toàn C6: cut 10–315, 306 dự đoán; không gồm 9 cut khởi động.",
+  "scientific_result": false
+}

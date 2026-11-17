@@ -30,7 +30,7 @@ for(const button of document.querySelectorAll("[data-channel]")){
 }
 const partInfo={
  tool:["Dao cắt","Hình học dao tự dựng để quan sát. Wear tham chiếu được tách khỏi đầu vào AI."],
- workpiece:["Phôi gia công","Hình khối minh họa. Cảnh này không tính tiếp xúc, bóc vật liệu hoặc ứng suất."],
+ workpiece:["Phôi gia công","Lưới ô minh họa có thể bóc theo đường trái tim. Không tính lực tiếp xúc, ứng suất hoặc quỹ đạo PHM."],
  sensor:["Cảm biến lực","Fx/Fy/Fz lấy từ kênh tín hiệu trong cut. Fxy = √(Fx²+Fy²) là giá trị tính, không là cảm biến thứ tư."],
  spindle:["Cụm trục chính","Chuyển động quay chỉ minh họa, không là RPM đo hoặc lệnh điều khiển CNC."]
 };
@@ -84,7 +84,8 @@ for(const node of document.querySelectorAll(".channel"))node.onclick=()=>{
 
 // World units below are drawing proportions, never measured machine dimensions.
 const canvas=$("stage"),viewport=canvas.parentElement;
-let renderer,scene,camera,toolCarrier,tableAssembly;
+let renderer,scene,camera,toolCarrier,tableAssembly,workpieceMesh,cncProcess;
+let inspectionActive=false;
 let yaw=.76,pitch=.43,radius=10.4,dirty=true,lastFrame=0,lastAnimate=0;
 const target=new THREE.Vector3(0,2.35,0),pickables=[];
 const labels=[["toolLabel",null,new THREE.Vector3(.35,-.9,.1)],["workLabel",null,new THREE.Vector3(.85,.35,.8)],["sensorLabel",null,new THREE.Vector3(-.9,-.25,.9)]];
@@ -116,6 +117,7 @@ function buildMachine(){
  for(const x of [-.95,.95])for(const z of [-.56,.76])cylinder(tableAssembly,x,1.755,z,.052,.052,.08,mat.steel,"sensor",12);
  box(tableAssembly,0,1.82,.1,2.05,.18,1.55,mat.steel,"workpiece");
  const work=box(tableAssembly,0,2.12,.1,1.64,.43,1.15,mat.phoi,"workpiece");
+ workpieceMesh=work;
  // Fine surface lines denote a material surface, not reconstructed cut paths.
  for(let i=-3;i<=3;i++)box(tableAssembly,i*.20,2.339,.1,.006,.006,1.0,mat.body,"workpiece");
  for(const z of [-.7,.9])box(tableAssembly,0,1.99,z,2.05,.3,.2,mat.body,"workpiece");
@@ -171,14 +173,15 @@ try{
  canvas.addEventListener("pointermove",e=>{if(down){yaw=down.yaw-(e.clientX-down.x)*.008;pitch=Math.max(.12,Math.min(1.14,down.pitch+(e.clientY-down.y)*.006));placeCamera();}else canvas.style.cursor=partAt(e)?"pointer":"grab";});
  canvas.addEventListener("pointerup",e=>{if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<5){const part=partAt(e);if(part)showPopup(part);}down=null;canvas.style.cursor="grab";});
  canvas.addEventListener("pointercancel",()=>{down=null;});
- canvas.addEventListener("wheel",e=>{e.preventDefault();radius=Math.max(6.3,Math.min(15,radius*Math.exp(e.deltaY*.001)));placeCamera();},{passive:false});
- $("resetView").onclick=()=>{yaw=.76;pitch=.43;radius=10.4;placeCamera();};
+ canvas.addEventListener("wheel",e=>{e.preventDefault();radius=Math.max(inspectionActive?2.1:6.3,Math.min(15,radius*Math.exp(e.deltaY*.001)));placeCamera();},{passive:false});
+ $("resetView").onclick=()=>{inspectionActive=false;target.set(0,2.35,0);cncProcess?.setInspection(false);$("inspectionPanel").hidden=true;$("labels").setAttribute("aria-pressed","false");yaw=.76;pitch=.43;radius=10.4;placeCamera();};
  $("spin").onclick=()=>{spinning=!spinning;$("spin").setAttribute("aria-pressed",String(spinning));$("spin").textContent=spinning?"❚❚ Dừng hoạt cảnh":"▶ Quay dao minh họa";$("viewStatus").textContent=spinning?"Đang quay minh họa":"Hình học minh họa";dirty=true;};
- $("labels").onclick=()=>{showLabels=!showLabels;$("labels").setAttribute("aria-pressed",String(showLabels));dirty=true;};
+ $("labelToggle").onclick=()=>{showLabels=!showLabels;$("labelToggle").setAttribute("aria-pressed",String(showLabels));dirty=true;};
  function animate(time){
   requestAnimationFrame(animate);if(time-lastFrame<33)return;
   const dt=Math.min((time-lastFrame)/1000,.1);lastFrame=time;
-  if(spinning){rotating.rotation.y+=dt*2.2;tableAssembly.position.x=Math.sin(time*.0003)*.25;dirty=true;}
+  if(spinning){rotating.rotation.y+=dt*2.2;dirty=true;}
+  if(cncProcess?.update(dt,time))dirty=true;
   if(dirty){renderer.render(scene,camera);updateLabels();dirty=false;}
  }
  requestAnimationFrame(animate);
