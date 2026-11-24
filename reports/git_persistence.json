@@ -1,9 +1,9 @@
 {
-  "verified_at_utc": "2026-11-17T02:09:23.574829+00:00",
+  "verified_at_utc": "2026-11-24T02:50:20.844000+00:00",
   "repository": "VanhPham123/cnc-ai-dt-mini",
-  "branch": "feature/formulas-wear-heart",
-  "tested_code_commit": "cc25bf3804882912a76eb2b37e8942bc97ae515a",
-  "remote_commit": "cc25bf3804882912a76eb2b37e8942bc97ae515a",
+  "branch": "feature/light-synced-replay",
+  "tested_code_commit": "84d823cca2531f64752e4d53f44aaad6e986c252",
+  "remote_commit": "84d823cca2531f64752e4d53f44aaad6e986c252",
   "push_succeeded": true,
   "note": "Verifies the final tested code commit. A subsequent documentation-only commit records this verification."
 }

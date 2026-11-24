@@ -73,3 +73,4 @@ Mở HTML offline để trình diễn; xem README để khôi phục UI Python t
 - Đây là ánh xạ trình diễn theo cut, không thay lực, nhãn, predictions hoặc thí nghiệm. Không huấn luyện mới; bốn tệp lõi/checkpoint giữ nguyên.
 - 74tests đạt (8.89s); native Chromium kiểm theme sáng, play/pause đồng bộ, seek tiến/lùi, đổi tốc độ, kết thúc cut315, thay phôi/reset, viewport600px không tràn ngang. Không lỗiJS/request ngoài. reports/light_sync_validation.json; ảnh artifacts/preview/light-synced.png.
 - Đã xuất artifacts/cnc3d-light-synced.html; lệnh `.venv/bin/python scripts/export_3d.py --output artifacts/cnc3d-light-synced.html --overwrite`. Manifest cạnh HTML lưu SHA256. Xuất ZIP khôi phục mới artifacts/cnc-light-synced-project.zip theo README; không ghi đè gói mốc trước.
+- Push mốc M9 thành công: 84d823cca2531f64752e4d53f44aaad6e986c252; đã đối chiếu git ls-remote nhánh feature/light-synced-replay. Bản ghi xác minh được lưu trong commit tài liệu theo sau.
