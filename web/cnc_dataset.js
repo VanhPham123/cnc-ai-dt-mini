@@ -104,7 +104,7 @@ function initDatasetPanel({data, sequence = [], getIndex = () => 0, format} = {}
   el("p", "Kiến trúc giống nhau, đầu vào và scaler giống nhau. Đường epoch 0 dùng trọng số ngẫu nhiên xác định bởi seed 42, không phải một bộ dự đoán hợp lệ về vật lý; giá trị âm vẫn được giữ để phản ánh đúng đầu ra.", clarification);
   el("p", "Không có đường trước/sau huấn luyện cho A–J vì chưa có tín hiệu và nhãn gốc A–J. Các con số của bài báo không phải kết quả của chương trình này.", clarification);
   const legend = el("p", null, comparisonPanel);
-  [["#ed9bce", "● Epoch 0"], ["#72d6ae", "● Sau train C1"], ["#d7e6f2", "● Mòn đo tham chiếu"]]
+  [["#a63f9e", "● Epoch 0"], ["#087f73", "● Sau train C1"], ["#475569", "● Mòn đo tham chiếu"]]
     .forEach(([color, text]) => { const span = el("span", `${text}   `, legend); span.style.color = color; });
   const canvas = el("canvas", null, comparisonPanel);
   canvas.id = "trainingComparisonChart";
@@ -169,13 +169,13 @@ function initDatasetPanel({data, sequence = [], getIndex = () => 0, format} = {}
     context.font = "10px system-ui"; context.lineWidth = 1;
     for (let i = 0; i < 4; i++) {
       const value = low + (high - low) * i / 3, yy = y(value);
-      context.strokeStyle = "#284351"; context.beginPath(); context.moveTo(left, yy); context.lineTo(right, yy); context.stroke();
-      context.fillStyle = "#9ab6c5"; context.textAlign = "right"; context.fillText(fmt(value), left - 5, yy + 3);
+      context.strokeStyle = "#eadfe3"; context.beginPath(); context.moveTo(left, yy); context.lineTo(right, yy); context.stroke();
+      context.fillStyle = "#806c77"; context.textAlign = "right"; context.fillText(fmt(value), left - 5, yy + 3);
     }
     context.textAlign = "left"; context.fillText("µm", 4, 10);
     context.fillText(String(firstCut), left, height - 8);
     context.textAlign = "right"; context.fillText(`${lastCut} · cut`, right, height - 8);
-    [["untrained_um", "#ed9bce"], ["trained_um", "#72d6ae"], ["reference_um", "#d7e6f2"]]
+    [["untrained_um", "#a63f9e"], ["trained_um", "#087f73"], ["reference_um", "#475569"]]
       .forEach(([key, color]) => {
         context.strokeStyle = color; context.lineWidth = 1.8; context.beginPath();
         let started = false;

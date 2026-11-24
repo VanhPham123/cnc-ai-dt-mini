@@ -73,3 +73,23 @@ const fs=require('fs'),vm=require('vm');
     assert result["fresh"]["stock_id"]==2 and result["fresh"]["removed_cell_count"]==0
     assert result["unknown"]["wear_um"] is None and result["unknown"]["visual_level"]==0
     assert result["disposed"]
+
+
+def test_external_timeline_seek_rewinds_stock_and_does_not_double_advance():
+    result=node_json("""
+const fs=require('fs'),vm=require('vm');
+(async()=>{
+ const T=await import('data:text/javascript;base64,'+fs.readFileSync('web/vendor/three.module.min.js').toString('base64'));
+ vm.runInThisContext(fs.readFileSync('web/cnc_process.js','utf8'));
+ const api=createCncProcess({THREE:T,scene:new T.Scene(),tableAssembly:new T.Group(),externalClock:()=>true});
+ api.seekProgress(.8,true);const forward=api.diagnostics();api.update(.25,1);
+ const stable=api.diagnostics().progress;api.seekProgress(.1,false);const backward=api.diagnostics();
+ api.seekProgress(1,true);const done=api.diagnostics();const replaced=api.replaceStock();
+ console.log(JSON.stringify({forward,stable,backward,done,replaced}));api.dispose();
+})().catch(e=>{console.error(e);process.exit(1)});
+""")
+    assert result['stable']==.8
+    assert result['backward']['progress']==.1
+    assert result['backward']['status']=='paused'
+    assert result['backward']['removed_cell_count']<result['forward']['removed_cell_count']
+    assert result['done']['completed'] and result['replaced']

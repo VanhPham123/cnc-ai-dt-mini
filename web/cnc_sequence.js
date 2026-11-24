@@ -22,14 +22,14 @@ function drawWearChart(){
  const first=shown[0].cut_id,last=shown.at(-1).cut_id;
  const x=cut=>left+(w-left-right)*(cut-first)/Math.max(last-first,1);
  const y=value=>top+(h-top-bottom)*(high-value)/(high-low);
- ctx.font="10px system-ui";ctx.lineWidth=1;ctx.fillStyle="#819db2";
- for(let i=0;i<4;i++){const value=low+(high-low)*i/3,py=y(value);ctx.strokeStyle="#253d4f";ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(w-right,py);ctx.stroke();ctx.textAlign="right";ctx.fillText(format(value),left-7,py+3);}
- for(const [key,color]of [["reference_wear_um","#c7d7e4"],["estimated_wear_um","#f1c570"]]){
+ ctx.font="10px system-ui";ctx.lineWidth=1;ctx.fillStyle="#806c77";
+ for(let i=0;i<4;i++){const value=low+(high-low)*i/3,py=y(value);ctx.strokeStyle="#eadfe3";ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(w-right,py);ctx.stroke();ctx.textAlign="right";ctx.fillText(format(value),left-7,py+3);}
+ for(const [key,color]of [["reference_wear_um","#475569"],["estimated_wear_um","#c71343"]]){
   ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1.7;ctx.beginPath();let started=false,lastPoint=null;
   for(const row of shown){const value=row[key];if(!Number.isFinite(value)){started=false;continue;}const px=x(row.cut_id),py=y(value);if(started)ctx.lineTo(px,py);else ctx.moveTo(px,py);started=true;lastPoint=[px,py];}ctx.stroke();
   if(lastPoint){ctx.beginPath();ctx.arc(lastPoint[0],lastPoint[1],2.6,0,2*Math.PI);ctx.fill();}
  }
- ctx.fillStyle="#819db2";ctx.textAlign="left";ctx.fillText(String(first),left,h-7);ctx.textAlign="right";ctx.fillText("cut "+last,w-right,h-7);
+ ctx.fillStyle="#806c77";ctx.textAlign="left";ctx.fillText(String(first),left,h-7);ctx.textAlign="right";ctx.fillText("cut "+last,w-right,h-7);
 }
 function applyCut(index){
  sequenceIndex=Math.max(0,Math.min(sequence.length-1,index));Object.assign(data,sequence[sequenceIndex]);
@@ -37,16 +37,21 @@ function applyCut(index){
  $("cutSlider").value=String(sequenceIndex);$("sequencePosition").textContent=(sequenceIndex+1)+"/"+sequence.length+" cut";
  data.n_samples=sequence[sequenceIndex].n_samples??null;
  $("dataPlay").disabled=sequenceIndex===sequence.length-1;$("dataStep").disabled=sequenceIndex===sequence.length-1;
- updateForces();drawChart();replayState();window.__CNC_DATA_CHANGED__?.();
+ updateForces();drawChart();replayState();window.__CNC_DATA_CHANGED__?.();window.__CNC_TIMELINE_CHANGED__?.();
 }
 function pauseSequence(){
  sequencePlaying=false;if(sequenceTimer!==null)clearInterval(sequenceTimer);sequenceTimer=null;
- $("playbackState").textContent=sequenceIndex===sequence.length-1?"Đã phát hết":"Tạm dừng";replayState();
+ $("playbackState").textContent=sequenceIndex===sequence.length-1?"Đã phát hết":"Tạm dừng";replayState();window.__CNC_TIMELINE_PAUSED__?.();
 }
 function playSequence(){
  if(sequenceIndex>=sequence.length-1)return;
- pauseSequence();sequencePlaying=true;$("playbackState").textContent="Đang phát "+$("dataSpeed").value+" cut/s";replayState();
- sequenceTimer=setInterval(()=>{applyCut(sequenceIndex+1);if(sequenceIndex>=sequence.length-1)pauseSequence();},1000/Number($("dataSpeed").value));
+ pauseSequence();sequencePlaying=true;$("playbackState").textContent="Đang phát "+$("dataSpeed").value+" cut/s";replayState();window.__CNC_TIMELINE_CHANGED__?.();
+ const startIndex=sequenceIndex,startTime=performance.now(),speed=Number($("dataSpeed").value);
+ sequenceTimer=setInterval(()=>{
+  const next=Math.min(sequence.length-1,startIndex+Math.floor((performance.now()-startTime)*speed/1000));
+  if(next!==sequenceIndex)applyCut(next);
+  if(sequenceIndex>=sequence.length-1)pauseSequence();
+ },Math.max(16,1000/speed));
 }
 if(sequence.length){
  $("sequenceControls").hidden=false;$("cutSlider").max=String(sequence.length-1);

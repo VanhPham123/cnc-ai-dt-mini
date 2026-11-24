@@ -1,7 +1,7 @@
 # Trạng thái hiện tại — Công thức, quét mòn, trái tim và dữ liệu đầu vào
 
 ## Phạm vi
-Repository VanhPham123/cnc-ai-dt-mini; nhánh feature/formulas-wear-heart, kế thừa feature/cnc-3d-viewer/1135fa0 và feature/cnc-replay/d761930. Giao diện có CNC3D, lực, công thức, quét dao minh họa, cắt rãnh trái tim/thay phôi và so sánh trước/sau học trọng số. Geometry tự dựng. Không thay phương pháp/split/target hoặc checkpoint đã đóng băng. Không Publish môi trường.
+Repository VanhPham123/cnc-ai-dt-mini; nhánh feature/light-synced-replay, kế thừa feature/formulas-wear-heart/4d50070 và feature/cnc-3d-viewer/1135fa0 và feature/cnc-replay/d761930. Giao diện có CNC3D, lực, công thức, quét dao minh họa, cắt rãnh trái tim/thay phôi và so sánh trước/sau học trọng số. Geometry tự dựng. Không thay phương pháp/split/target hoặc checkpoint đã đóng băng. Không Publish môi trường.
 
 ## M0 — cloud
 Python3.12.14, PyTorch2.15.0+cpu, quota4CPU/RAM32GiB. Sau Publish, filedn.eu đã được phép và actual range GET trả206/applicationzip/ZIPsignature. Không cần GitHub token/API key mới. Không Publish tự động.
@@ -64,3 +64,12 @@ Chưa liveCNC/camera/closedloop/FEM/RUL; không tái lập chính xác bài Spri
 
 ## Tiếp theo
 Mở HTML offline để trình diễn; xem README để khôi phục UI Python từ ZIP. Muốn huấn luyện A–J cần thu nhận tín hiệu và nhãn gốc, xác minh schema/đơn vị và thiết kế split mới trước. Muốn mô phỏng cắt vật lý/camera thật cần dữ liệu, hình học và mô hình bổ sung; phần hiện tại chưa xác minh những khả năng đó.
+
+
+## M9 — nền sáng và đồng bộ cắt/đồ thị (24/11/2026)
+- Nhánh feature/light-synced-replay. Nền trắng/hồng nhạt/kem, điểm nhấn đỏ hồng; đổi màu đồ thị, popup và nền WebGL để đọc rõ trên nền sáng.
+- Cắt trái tim khởi động từ cut1, đồng bộ tiến độ rãnh với index/314 và đồ thị315cut. Một đồng hồ performance.now điều khiển cả hai; không cộng thêm tiến độ theo renderframe. Tốc độ mặc định20cut/s; giữ1/2/4 và thêm10/20/40.
+- Tạm dừng ở bộ phát hoặc Dừng cắt dừng cả hai; kéo thanh tiến/lùi tái dựng rãnh và cập nhật toàn bộ prefix đã chọn. Phát dữ liệu/Cắt trái tim tiếp tục; Đặt lại hoạt cảnh và Thay phôi mới đặt lại timeline. Khi chỉ có snapshot không sequence, hoạt cảnh độc lập18s vẫn dùng được.
+- Đây là ánh xạ trình diễn theo cut, không thay lực, nhãn, predictions hoặc thí nghiệm. Không huấn luyện mới; bốn tệp lõi/checkpoint giữ nguyên.
+- 74tests đạt (8.89s); native Chromium kiểm theme sáng, play/pause đồng bộ, seek tiến/lùi, đổi tốc độ, kết thúc cut315, thay phôi/reset, viewport600px không tràn ngang. Không lỗiJS/request ngoài. reports/light_sync_validation.json; ảnh artifacts/preview/light-synced.png.
+- Đã xuất artifacts/cnc3d-light-synced.html; lệnh `.venv/bin/python scripts/export_3d.py --output artifacts/cnc3d-light-synced.html --overwrite`. Manifest cạnh HTML lưu SHA256. Xuất ZIP khôi phục mới artifacts/cnc-light-synced-project.zip theo README; không ghi đè gói mốc trước.

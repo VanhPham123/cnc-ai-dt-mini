@@ -1,6 +1,6 @@
 {
   "recorded_at_utc": "2026-11-17T02:09:23.574829+00:00",
-  "status": "Real PHM replay, formulas, illustrative wear inspection and heart groove, input metadata and retrospective comparison complete",
+  "status": "Light theme and shared heart/replay timeline complete",
   "blocker": null,
   "dataset_kind": "PHM2010",
   "data_downloaded": true,
@@ -44,16 +44,16 @@
     "predictions_sha256": "68ba769a083cbde1ec284a3f19f8c5591bf54270f2adabb8f11e5df0eb4d186d",
     "notice": "PHM mirror data; no equivalence claim to Springer experiments"
   },
-  "offline_html": "artifacts/cnc3d-formulas-heart-learning.html",
+  "offline_html": "artifacts/cnc3d-light-synced.html",
   "geometry_and_motion": "illustrative_only",
   "public_hosting_verified": false,
-  "branch": "feature/formulas-wear-heart",
-  "software_tests_passed": 73,
-  "interactive_validation": "reports/interactive_validation.json",
+  "branch": "feature/light-synced-replay",
+  "software_tests_passed": 74,
+  "interactive_validation": "reports/light_sync_validation.json",
   "retrospective_comparison": "reports/training_comparison.json",
   "paper_aj_raw_data_available": false,
   "training_performed_for_this_ui_milestone": false,
-  "restoration_bundle": "artifacts/cnc-formulas-heart-learning.zip",
+  "restoration_bundle": "artifacts/cnc-light-synced-project.zip",
   "new_training_in_this_ui_milestone": false,
-  "offline_html_sha256": "b8b9f7695398693de369c8c319a79146bd4239f76dffa1b804215963debca567"
+  "offline_html_sha256": "95331b9590814b1739b047ab50b5f8f3471fe67405a15aaa223f1d3e6d843743"
 }

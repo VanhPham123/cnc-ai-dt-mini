@@ -42,6 +42,26 @@ button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:foc
 @media(max-width:650px){.quantgrid{grid-template-columns:1fr}.inspection{right:8px;top:45px;width:200px}.datasetpanel{overflow-x:auto}}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr) 255px}.side{padding:13px}.viewport{height:470px}.hint{display:none}}
 @media(max-width:650px){.shell{padding:10px}.top{align-items:start}.title{font-size:18px}.topnote{display:none}.grid{grid-template-columns:1fr}.viewport{height:360px}.side{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.sectionname,.cutline,.statrow,.smallnote{grid-column:1/-1}.wear{grid-column:1/-1}.force{grid-column:1/-1;padding:7px 0}.plothead{align-items:start}.channels{gap:3px}.channel{padding:4px 7px}}
+
+/* Light presentation palette */
+:root{color-scheme:light;--ink:#231c20;--muted:#75686d;--line:#eadfe3;--bg:#fffafb;--red:#d61948;--green:#087f73;--blue:#2563ab;--gold:#ad3f13}
+body{background:radial-gradient(ellipse at 8% 0%,#f7dce4 0,transparent 42%),radial-gradient(ellipse at 95% 0%,#fff1d4 0,transparent 35%),#fffcfd;background-attachment:fixed}
+.shell{padding:28px 24px;max-width:1600px}.top{padding:10px 0 18px}.title{font-size:clamp(23px,3vw,34px);letter-spacing:-.8px}.eyebrow{color:#c71343}.topnote{color:var(--muted)}
+.notice{background:#fff7ec;border-color:#eed7bd;color:#7d4b25;border-radius:14px}
+.replaybar{background:linear-gradient(120deg,#fff,#fff0f4);border-color:#eadfe3;border-radius:20px;box-shadow:0 8px 25px #872d4010}
+.replaytime{max-width:none;flex-basis:100%;padding-top:4px}#cutSlider{accent-color:#d71948;cursor:pointer}#dataPlay{color:#ba123c;border-color:#ed9caf;background:#fff0f4}
+.toolbtn{background:#fff;color:#4b3540;border:1px solid #e4d5db;border-radius:10px;box-shadow:0 2px 4px #5c1d3005}.toolbtn:hover,.toolbtn[aria-pressed=true]{background:#ffe9ef;border-color:#e57592;color:#b9103b}.toolbtn:disabled{opacity:.45}
+select{color:#4b3540;background:#fff;border-color:#e4d5db;padding:5px 7px;border-radius:8px}#heartStart{background:#cf1745;color:white;border-color:#cf1745}#heartStart:hover{background:#af1038}
+.viewport{background:radial-gradient(ellipse at 50% 40%,#fff,#f4e8ed);border-radius:20px}.tag{background:#ffffffeb;color:#65505a;border-color:#e6d6dd;border-radius:9px}.hint{color:#665761;background:#ffffffd9;border-radius:8px;padding:5px}
+.label{background:#ffffffed;color:#4b3540;border-color:#ddc7d0;box-shadow:0 3px 10px #60304710}.label span{color:#ba1742}
+.popup,.inspection{background:#fffafcf5;border-color:#e0a1b3;box-shadow:0 15px 35px #8c3d5520}.popup p,.popup dt,.inspection p{color:#75606b}.popup .close{color:#7c3b51}.inspection dd{color:#b3123c}
+.side,.plot,.processbar,.quantpanel,.datasetpanel{background:#ffffffed;border-color:#eadfe3;border-radius:20px;box-shadow:0 7px 24px #82364c08}
+.sectionname,.cutid small,.statrow,.force .desc,.force .unit,.wearlabel,.smallnote,.footer{color:#75656e}.force,.wear{border-color:#eadfe3}.mode{color:#a44020}.wearvalue.ai{color:#c71343}.wearvalue.ref{color:#334155}
+.processbar p,.quantpanel p,.datasetpanel p{color:#74616d}.processvalues{color:#5c4050}.processprogress{background:#f2e5eb}.processprogress span{background:linear-gradient(90deg,#d71948,#f185a3)}
+.qcard{background:linear-gradient(140deg,#fff,#fff6f9);border-color:#ecdee4;border-radius:14px}.qcard h4{color:#a91c48}.qformula{color:#7e4330}.qvalue{color:#30232a}.qsource{color:#796771}
+.datasetpanel table{color:#3c2b34}.datasetpanel th,.datasetpanel td{border-color:#ebdfe5}.datasetpanel th{color:#71505e;background:#fff5f8}.warninline{color:#9a3a21!important;background:#fff5ef;border-radius:8px;padding:8px}
+.mathdetails{color:var(--ink)}.inspection dd{color:#087f73}.emptyplot{color:#806c77}.webglerror{color:#88441d}#wearLegend span:first-child{color:#c71343!important}#wearLegend span:last-child{color:#475569!important}
+@media(max-width:750px){.shell{padding:14px}.grid{grid-template-columns:1fr}.quantgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.topnote{display:none}.replaybar{gap:10px}}
 </style>
 </head>
 <body>
@@ -50,7 +70,7 @@ button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:foc
  <div id="notice" class="notice"></div>
  <section id="sequenceControls" class="replaybar" aria-label="Phát lại các lượt cắt đã tính trước" hidden>
   <div><div style="font-size:12px;font-weight:600">Phát lại dữ liệu đã ghi · <span id="sequencePosition"></span></div><small>Ước tính AI đã tính trước bằng model đóng băng; không huấn luyện trong trình duyệt.</small></div>
-  <div class="tools"><button id="dataPlay" class="toolbtn">▶ Phát dữ liệu</button><button id="dataPause" class="toolbtn">❚❚ Tạm dừng</button><button id="dataStep" class="toolbtn">Từng cut →</button><button id="dataReset" class="toolbtn">Đặt lại dữ liệu</button><select id="dataSpeed" aria-label="Tốc độ phát lại dữ liệu"><option value="1">1 cut/giây</option><option value="2">2 cut/giây</option><option value="4">4 cut/giây</option></select></div>
+  <div class="tools"><button id="dataPlay" class="toolbtn">▶ Phát dữ liệu</button><button id="dataPause" class="toolbtn">❚❚ Tạm dừng</button><button id="dataStep" class="toolbtn">Từng cut →</button><button id="dataReset" class="toolbtn">Đặt lại dữ liệu</button><select id="dataSpeed" aria-label="Tốc độ phát lại dữ liệu"><option value="1">1 cut/giây</option><option value="2">2 cut/giây</option><option value="4">4 cut/giây</option><option value="10">10 cut/giây</option><option value="20" selected>20 cut/giây</option><option value="40">40 cut/giây</option></select></div>
   <div class="replaytime"><input id="cutSlider" type="range" min="0" max="0" value="0" aria-label="Chọn lượt cắt trong bản phát lại"><span id="playbackState" style="white-space:nowrap">Tạm dừng</span></div>
  </section>
  <div class="grid">
@@ -69,13 +89,13 @@ button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:foc
    <div class="force"><span class="axis" style="color:var(--red)">Fx</span><span class="desc">Lực theo X</span><span id="Fx_N" class="value">—</span><span class="unit">N</span></div>
    <div class="force"><span class="axis" style="color:var(--green)">Fy</span><span class="desc">Lực theo Y</span><span id="Fy_N" class="value">—</span><span class="unit">N</span></div>
    <div class="force"><span class="axis" style="color:var(--blue)">Fz</span><span class="desc">Lực theo Z</span><span id="Fz_N" class="value">—</span><span class="unit">N</span></div>
-   <div class="force"><span class="axis" style="color:#e1adff;font-size:15px">Fxy</span><span class="desc">√(Fx²+Fy²) · tính</span><span id="Fxy_N" class="value">—</span><span class="unit">N</span></div>
+   <div class="force"><span class="axis" style="color:#9333a8;font-size:15px">Fxy</span><span class="desc">√(Fx²+Fy²) · tính</span><span id="Fxy_N" class="value">—</span><span class="unit">N</span></div>
    <div class="wear"><div><div class="wearlabel">AI ước tính mòn dao</div><div class="wearvalue ai"><span id="aiWear">—</span> <small>µm</small></div></div><div><div class="wearlabel">Mòn đo tham chiếu<br>tách khỏi đầu vào AI</div><div class="wearvalue ref"><span id="refWear">—</span> <small>µm</small></div></div></div>
    <p class="smallnote">Lực đo và độ mòn đo là hai loại tín hiệu khác nhau. Cảnh 3D thể hiện cấu trúc máy; không suy ra quỹ đạo CNC thực từ lực.</p>
   </aside>
  </div>
  <section class="plot"><div class="plothead"><div class="plotname">Dạng sóng lực trong lượt cắt<small id="plotNote">Trục ngang: số mẫu ghi trong cut · không phải quỹ đạo máy</small></div><div id="wearLegend" hidden style="font-size:11px;white-space:nowrap"><span style="color:#f1c570">● AI ước tính</span> &nbsp; <span style="color:#c7d7e4">● Mòn đo tham chiếu</span></div><div class="channels"><button class="channel" data-channel="Fx_N" aria-pressed="true" style="color:var(--red)">Fx</button><button class="channel" data-channel="Fy_N" aria-pressed="true" style="color:var(--green)">Fy</button><button class="channel" data-channel="Fz_N" aria-pressed="true" style="color:var(--blue)">Fz</button><button class="channel" data-channel="Fxy_N" style="--c:#e1adff" aria-pressed="false">Fxy</button></div></div><div class="chartwrap"><canvas id="forceChart" aria-label="Đồ thị tín hiệu lực được cung cấp"></canvas><div id="emptyPlot" class="emptyplot">Chưa có mẫu tín hiệu.<br>Không tự sinh thông số lực.</div></div></section>
- <section class="processbar"><h3>♥ Cắt phôi theo biên dạng trái tim</h3><p>Hoạt cảnh bóc hình học riêng của dự án; không phải đường chạy dao hoặc lực đo trong thí nghiệm PHM. Dữ liệu PHM sẽ tạm dừng khi bắt đầu hoạt cảnh.</p><div class="tools"><button id="heartStart" class="toolbtn">▶ Cắt trái tim</button><button id="heartPause" class="toolbtn">❚❚ Dừng cắt</button><button id="heartReset" class="toolbtn">Đặt lại hoạt cảnh</button><button id="stockReplace" class="toolbtn" disabled>Thay phôi mới</button></div><div class="processvalues"><span id="stockNumber">Phôi #1</span><span id="heartStatus">Sẵn sàng</span><span id="removedCells">0 ô mô hình đã tác động</span></div><div class="processprogress"><span id="heartProgress"></span></div><p id="stockHistory">Hoàn tất biên dạng trước khi thay phôi.</p></section>
+ <section class="processbar"><h3>♥ Cắt phôi theo biên dạng trái tim</h3><p>Hoạt cảnh bóc hình học riêng của dự án; không phải đường chạy dao hoặc lực đo trong thí nghiệm PHM. Bấm Cắt trái tim để phát đồng thời đồ thị 315 lượt cắt. Dùng thanh chọn mốc, tốc độ và Tạm dừng để phân tích.</p><div class="tools"><button id="heartStart" class="toolbtn">▶ Cắt trái tim</button><button id="heartPause" class="toolbtn">❚❚ Dừng cắt</button><button id="heartReset" class="toolbtn">Đặt lại hoạt cảnh</button><button id="stockReplace" class="toolbtn" disabled>Thay phôi mới</button></div><div class="processvalues"><span id="stockNumber">Phôi #1</span><span id="heartStatus">Sẵn sàng</span><span id="removedCells">0 ô mô hình đã tác động</span></div><div class="processprogress"><span id="heartProgress"></span></div><p id="stockHistory">Hoàn tất biên dạng trước khi thay phôi.</p></section>
  <section id="quantPanel" class="quantpanel"></section>
  <section id="inputDataPanel" class="datasetpanel"></section>
  <section id="comparisonPanel" class="datasetpanel"></section>

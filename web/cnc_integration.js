@@ -11,6 +11,11 @@ function refreshPresentation(){
 window.__CNC_DATA_CHANGED__=refreshPresentation;
 
 if(renderer&&scene&&workpieceMesh&&typeof createCncProcess==="function"){
+ let heartLinked=false;
+ window.__CNC_TIMELINE_CHANGED__=()=>{
+  if(heartLinked&&cncProcess)cncProcess.seekProgress(sequenceIndex/Math.max(1,sequence.length-1),sequencePlaying);
+ };
+ window.__CNC_TIMELINE_PAUSED__=()=>{if(heartLinked)cncProcess?.pauseCut();};
  function inspectionReadout(info){
   $("inspectionPanel").hidden=!info.visible;$("labels").setAttribute("aria-pressed",String(info.visible));
   $("inspectionValues").replaceChildren();
@@ -28,6 +33,7 @@ if(renderer&&scene&&workpieceMesh&&typeof createCncProcess==="function"){
  }
  cncProcess=createCncProcess({THREE,scene,camera,renderer,toolCarrier,rotating,tableAssembly,
   workpiece:workpieceMesh,pickables,materials:mat,requestRender:()=>{dirty=true;},getData:()=>data,
+  externalClock:()=>heartLinked,
   onScanAdvance:()=>{
    if(sequence.length){pauseSequence();const stride=Number($("scanStride").value);applyCut(Math.min(sequence.length-1,sequenceIndex+stride));}
   },
@@ -49,13 +55,16 @@ if(renderer&&scene&&workpieceMesh&&typeof createCncProcess==="function"){
  };
  $("closeInspection").onclick=()=>$("resetView").click();
  $("heartStart").onclick=()=>{
-  if(sequence.length)pauseSequence();$("resetView").click();spinning=false;
+  $("resetView").click();spinning=false;
   $("spin").setAttribute("aria-pressed","false");$("spin").textContent="▶ Quay dao minh họa";
-  cncProcess.startCut();
+  if(sequence.length){
+   if(!heartLinked){pauseSequence();cncProcess.resetCut();applyCut(0);heartLinked=true;}
+   playSequence();
+  }else cncProcess.startCut();
  };
- $("heartPause").onclick=()=>cncProcess.pauseCut();
- $("heartReset").onclick=()=>{cncProcess.resetCut();$("resetView").click();};
- $("stockReplace").onclick=()=>{cncProcess.replaceStock();$("resetView").click();};
+ $("heartPause").onclick=()=>{if(heartLinked)pauseSequence();cncProcess.pauseCut();};
+ $("heartReset").onclick=()=>{heartLinked=false;if(sequence.length){pauseSequence();applyCut(0);}cncProcess.resetCut();$("resetView").click();};
+ $("stockReplace").onclick=()=>{if(cncProcess.replaceStock()){heartLinked=false;if(sequence.length){pauseSequence();applyCut(0);}}$("resetView").click();};
  window.__CNC_PROCESS_API__=cncProcess;
  window.__CNC_PROCESS_DIAGNOSTICS__=()=>cncProcess.diagnostics();
 }

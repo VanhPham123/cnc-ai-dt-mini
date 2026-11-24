@@ -142,6 +142,22 @@ function createCncProcess(ctx) {
                             completed:true,illustrative:true});
   processState.stock_id+=1;resetCut();return true;
  }
+ function seekProgress(progress,playing=false){
+  if(disposed||!Number.isFinite(progress))return;
+  const next=Math.max(0,Math.min(1,progress));
+  let previous=processState.progress;
+  if(next<previous){fillStock();previous=0;lastPathPoint=null;}
+  const steps=Math.max(1,Math.ceil((next-previous)*720));
+  for(let i=1;i<=steps;i++){
+   const point=cncHeartPath((previous+(next-previous)*i/steps)*Math.PI*2);
+   stampBetween(lastPathPoint,point);lastPathPoint=point;
+  }
+  processState.progress=next;demoElapsed=next*duration;
+  processState.completed=next===1;
+  processState.status=next===1?"completed":playing?"cutting":"paused";
+  traceMaterial.opacity=next===1?.14:.35;
+  positionCutTool(lastPathPoint,next===1);flushStock();emitStatus();requestRender();
+ }
 
  // Enlarged inspection geometry is a conceptual drawing, not a reconstruction
  // of a camera image. Its mesh deformation is deliberately exaggerated.
@@ -241,7 +257,7 @@ function createCncProcess(ctx) {
   if(disposed)return false;
   const step=Number.isFinite(dt)?Math.max(0,Math.min(.25,dt)):0;
   let changed=false;
-  if(processState.status==="cutting"){
+  if(processState.status==="cutting"&&!ctx.externalClock?.()){
    demoElapsed=Math.min(duration,demoElapsed+step);
    const oldProgress=processState.progress;
    processState.progress=demoElapsed/duration;
@@ -254,7 +270,10 @@ function createCncProcess(ctx) {
    }
    flushStock();changed=true;
    if(Math.floor(oldProgress*100)!==Math.floor(processState.progress*100)||processState.completed)emitStatus();
-  }else if(processState.status==="paused"&&lastPathPoint){positionCutTool(lastPathPoint);changed=true;}
+  }else if(processState.status==="cutting"&&lastPathPoint){
+   positionCutTool(lastPathPoint);changed=true;
+   if(processState.status==="cutting"&&ctx.rotating)ctx.rotating.rotation.y+=step*4;
+  }
   if(scanActive){
    scanElapsed+=step;
    const p=Math.min(scanElapsed/1.1,1);
@@ -288,6 +307,6 @@ function createCncProcess(ctx) {
   restoreTool();requestRender();
  }
  fillStock();deformHead(0);emitStatus();
- return {update,startCut,pauseCut,resetCut,replaceStock,scanTool,setInspection,diagnostics,dispose,
+ return {update,startCut,pauseCut,resetCut,replaceStock,seekProgress,scanTool,setInspection,diagnostics,dispose,
          inspectionGroup,stockMesh:stock,heartPath:cncHeartPath};
 }

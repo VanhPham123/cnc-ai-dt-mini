@@ -81,3 +81,8 @@ Khi đã có cache cùng thí nghiệm đóng băng trong repository:
 Các lệnh từ chối ghi đè đích có sẵn; chỉ thêm `--overwrite` khi muốn tái tạo có chủ ý. Export đọc kết quả đã kiểm hash và tạo suy luận epoch 0, không huấn luyện hoặc chấm lại checkpoint trên test.
 
 Gói `artifacts/cnc-formulas-heart-learning.zip` dùng để khôi phục mã, cache nhỏ và checkpoint theo hướng dẫn README. Kiểm sidecar SHA256 trước khi giải nén. Raw PHM và `.venv` không nằm trong gói; audit lại waveform cần tải đúng archive theo provenance. Không giả định tiến trình cloud hoặc tệp còn tồn tại trong nhiệm vụ mới.
+
+
+## Bản giao diện sáng ngày 24/11/2026
+
+Bản `artifacts/cnc3d-light-synced.html` thay hoạt cảnh độc lập bằng timeline chung khi có chuỗi315cut. Bấm Cắt trái tim bắt đầu từ cut1; mặc định20cut/s. Tạm dừng, kéo thanh chọn mốc tiến/lùi, Từng cut hoặc đổi tốc độ đều điều khiển đồ thị và tiến độ rãnh. Kéo lùi tái dựng bề mặt theo mốc mới. Đặt lại hoạt cảnh/Thay phôi mới đặt lại cả hai. Trường hợp chỉ có snapshot vẫn dùng hoạt cảnh độc lập18s. Nền sáng trắng/hồng/kem và đồ thị được đổi màu tương ứng. Các số liệu/mô hình giữ nguyên. Quy trình thao tác mới này thay phần hướng dẫn hoạt cảnh18s cho bản HTML trước.

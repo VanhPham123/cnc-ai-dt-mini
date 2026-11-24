@@ -1,7 +1,7 @@
 const data=JSON.parse(document.getElementById("scene-data").textContent);
 const $=id=>document.getElementById(id);
 const channels=["Fx_N","Fy_N","Fz_N","Fxy_N"];
-const colors={Fx_N:"#ff8b80",Fy_N:"#72d6ae",Fz_N:"#77b5ff",Fxy_N:"#e1adff"};
+const colors={Fx_N:"#d61948",Fy_N:"#087f73",Fz_N:"#2563ab",Fxy_N:"#9333a8"};
 const format=v=>v===null||v===undefined||!Number.isFinite(v)?"—":new Intl.NumberFormat("vi-VN",{maximumFractionDigits:3}).format(v);
 const sequence=data.cut_sequence||[];
 let sequenceIndex=0,sequencePlaying=false,sequenceTimer=null;
@@ -69,8 +69,8 @@ function drawChart(){
  const first=rows[0].sample_index,last=rows.at(-1).sample_index;
  const x=index=>left+(w-left-right)*(index-first)/Math.max(last-first,1);
  const y=value=>top+(h-top-bottom)*(high-value)/(high-low);
- ctx.font="10px system-ui";ctx.lineWidth=1;ctx.fillStyle="#819db2";
- for(let i=0;i<4;i++){const value=low+(high-low)*i/3,py=y(value);ctx.strokeStyle="#253d4f";ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(w-right,py);ctx.stroke();ctx.textAlign="right";ctx.fillText(format(value),left-7,py+3);}
+ ctx.font="10px system-ui";ctx.lineWidth=1;ctx.fillStyle="#806c77";
+ for(let i=0;i<4;i++){const value=low+(high-low)*i/3,py=y(value);ctx.strokeStyle="#eadfe3";ctx.beginPath();ctx.moveTo(left,py);ctx.lineTo(w-right,py);ctx.stroke();ctx.textAlign="right";ctx.fillText(format(value),left-7,py+3);}
  ctx.textAlign="left";ctx.fillText(String(first),left,h-7);ctx.textAlign="right";ctx.fillText(String(last)+" mẫu",w-right,h-7);
  for(const channel of enabled){ctx.strokeStyle=colors[channel];ctx.lineWidth=1.4;ctx.beginPath();let started=false;
   for(const row of rows){if(!Number.isFinite(row[channel])){started=false;continue;}if(!started){ctx.moveTo(x(row.sample_index),y(row[channel]));started=true;}else ctx.lineTo(x(row.sample_index),y(row[channel]));}
@@ -156,15 +156,15 @@ function resize(){
 }
 try{
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"low-power"});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setClearColor(0x0a1924);
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setClearColor(0xf8edf2);
  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
- scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0a1924,14,26);
+ scene=new THREE.Scene();scene.fog=new THREE.Fog(0xf8edf2,14,26);
  camera=new THREE.PerspectiveCamera(36,1,.1,50);
- scene.add(new THREE.HemisphereLight(0xd0e8ff,0x173340,2.2));
+ scene.add(new THREE.HemisphereLight(0xffffff,0x9f8793,2.2));
  const sun=new THREE.DirectionalLight(0xffedcf,3.1);sun.position.set(3,7,4);scene.add(sun);
  const rim=new THREE.DirectionalLight(0x75c9e7,2);rim.position.set(-5,4,-3);scene.add(rim);
- const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),material(0x0a1b26,.1,.85));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;scene.add(floor);
- const grid=new THREE.GridHelper(12,24,0x294b60,0x183343);grid.position.y=-.025;scene.add(grid);
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),material(0xeadfe5,.1,.85));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;scene.add(floor);
+ const grid=new THREE.GridHelper(12,24,0xc6a4b5,0xdbc6d0);grid.position.y=-.025;scene.add(grid);
  rotating=buildMachine();placeCamera();resize();
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
  function partAt(event){const rect=canvas.getBoundingClientRect();pointer.set((event.clientX-rect.left)/rect.width*2-1,-(event.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);return raycaster.intersectObjects(pickables,false)[0]?.object.userData.part;}

@@ -4,9 +4,9 @@
 
 Khung cảnh CNC tự dựng có bàn, phôi, trục chính/dao và cảm biến. Kéo để xoay, cuộn để zoom, bấm dao/phôi/cảm biến mở popup. Fx/Fy/Fz lấy từ PHM; Fxy tính từ lực, không là cảm biến thứ tư. Chọn thống kê mean/RMS/min/max. Hình học, kích thước tương đối và chuyển động **chỉ minh họa**, không là quỹ đạo máy đo được hoặc mô phỏng vật lý cắt gọt.
 
-- Mã mới: `feature/formulas-wear-heart`, kế thừa `feature/cnc-3d-viewer` và `feature/cnc-replay`.
+- Mã mới: `feature/light-synced-replay`, kế thừa `feature/cnc-3d-viewer` và `feature/cnc-replay`.
 - Chạy cloud: `python -m streamlit run app.py --server.headless true --server.port 8501`.
-- Bản HTML offline mới: `artifacts/cnc3d-formulas-heart-learning.html`, tải và mở bằng Chrome/Edge hỗ trợ WebGL; không cần Python để xem. Bản cũ `artifacts/cnc3d-offline.html` vẫn là mốc trước phần mở rộng.
+- Bản HTML offline mới: `artifacts/cnc3d-light-synced.html`, tải và mở bằng Chrome/Edge hỗ trợ WebGL; không cần Python để xem. Bản cũ `artifacts/cnc3d-offline.html` vẫn là mốc trước phần mở rộng.
 - Offline chỉ chứa thống kê đã audit/kết quả AI đã đóng băng, không raw waveform. Ứng dụng cloud đọc raw để hiển thị waveform lấy mẫu thưa.
 - Nguồn hình 3D: geometry do mã dự án dựng bằng Three.js 0.160.1; không dùng CAD ngoài. LICENSE và npm SHA512 SRI trong `web/vendor/`.
 
@@ -20,7 +20,7 @@ Mở tệp HTML mới trong Chrome/Edge, rồi thử theo thứ tự:
 
 1. Bấm **Phát dữ liệu** hoặc **Từng cut** để xem lực và độ mòn PHM cập nhật. Kéo thanh cut để chọn mốc; đồ thị và MAE/RMSE chỉ tính phần đã phát. Chín cut đầu chưa đủ cửa sổ LSTM.
 2. Bấm **Nhãn chi tiết · quét mòn** để mở hình dao phóng to và hiệu ứng quét. Mỗi click chuyển thêm 10 cut đã ghi theo mặc định, có thể chọn 1/5/10 cut. Hình dùng mòn tham chiếu nếu có, nếu thiếu mới dùng ước tính AI; hai giá trị vẫn hiển thị riêng. Hệ số 4× chỉ tăng biến dạng hình vẽ, không phải kích thước mòn thật hay phép đo camera. Bấm **Về máy CNC** để quay lại.
-3. Bấm **Cắt trái tim** để chạy hoạt cảnh khoảng 18 giây. Các ô phôi được hạ chiều cao theo đường dao, tạo rãnh trái tim; chưa mô phỏng lực tiếp xúc hoặc cắt rời chi tiết. **Thay phôi mới** chỉ mở sau khi hoàn tất; thao tác này không đổi cut, nhãn hay dữ liệu PHM.
+3. Bấm **Cắt trái tim** để bắt đầu từ cut 1, vừa cắt vừa vẽ đồ thị đến cut 315. Mặc định 20 cut/giây (khoảng 16 giây); có thể chọn 1/2/4/10/20/40 cut/giây. Tạm dừng, kéo thanh tiến/lùi hoặc bấm Từng cut sẽ cập nhật cả rãnh và đồ thị; bấm Phát dữ liệu hoặc Cắt trái tim để tiếp tục. Các ô phôi được hạ chiều cao theo đường dao, tạo rãnh trái tim; chưa mô phỏng lực tiếp xúc hoặc cắt rời chi tiết. **Thay phôi mới** chỉ mở sau khi hoàn tất; thao tác này không đổi cut, nhãn hay dữ liệu PHM.
 4. Cuộn xuống **Công thức và kết quả định lượng**, **Thông tin dữ liệu đầu vào** và phần so sánh LSTM. Chọn bảng A–J để xem điều kiện cắt bài báo; lựa chọn này chỉ đổi thông tin tham khảo, không thay dữ liệu hoặc đầu vào AI.
 
 So sánh trên cùng 306 cửa sổ PHM C6: LSTM epoch 0 có RMSE **137,9116 µm**, checkpoint đã học có RMSE **69,3576 µm**; Ridge đối chứng đạt **7,5009 µm**. Epoch 0 giữ scaler C1 và kiến trúc đã chọn, chỉ chưa học trọng số. Đây là **minh họa hồi cứu sau khi C6 đã được đánh giá**, không phải test độc lập mới và không dùng để chọn lại mô hình. Chưa có tín hiệu thô/nhãn A–J, nên chưa có kết quả huấn luyện A–J.
@@ -31,14 +31,14 @@ Tái tạo bản xem từ cache và kết quả đã đóng băng, không huấn
 
 ```bash
 .venv/bin/python scripts/export_comparison.py --output artifacts/comparison
-.venv/bin/python scripts/export_3d.py --output artifacts/cnc3d-formulas-heart-learning.html
+.venv/bin/python scripts/export_3d.py --output artifacts/cnc3d-light-synced.html
 ```
 
-Nếu đích đã tồn tại, chỉ thêm `--overwrite` khi muốn tạo lại có chủ ý. HTML tự chứa thư viện, số liệu và mã giao diện; không cần GitHub hoặc kết nối mạng để xem. Gói khôi phục `artifacts/cnc-formulas-heart-learning.zip` chứa mã, checkpoint và cache nhỏ, không chứa raw PHM; xem cách khôi phục bên dưới.
+Nếu đích đã tồn tại, chỉ thêm `--overwrite` khi muốn tạo lại có chủ ý. HTML tự chứa thư viện, số liệu và mã giao diện; không cần GitHub hoặc kết nối mạng để xem. Gói khôi phục `artifacts/cnc-light-synced-project.zip` chứa mã, checkpoint và cache nhỏ, không chứa raw PHM; xem cách khôi phục bên dưới.
 
 ## Trạng thái và mục đích
 
-Mã hiện ở `feature/formulas-wear-heart`. Pipeline, checkpoint/resume, dữ liệu PHM đã audit, mô hình và giao diện 3D đã có; kết quả thực tế ở [PROJECT_STATE.md](PROJECT_STATE.md), [reports/PHM_EXPERIMENT.md](reports/PHM_EXPERIMENT.md), [reports/source_access.json](reports/source_access.json).
+Mã hiện ở `feature/light-synced-replay`. Pipeline, checkpoint/resume, dữ liệu PHM đã audit, mô hình và giao diện 3D đã có; kết quả thực tế ở [PROJECT_STATE.md](PROJECT_STATE.md), [reports/PHM_EXPERIMENT.md](reports/PHM_EXPERIMENT.md), [reports/source_access.json](reports/source_access.json).
 
 Không có dữ liệu/mô hình thì CLI phải báo lỗi và UI hiển thị cách khắc phục; không tự sinh dữ liệu thay thế. **Fixture tổng hợp chỉ kiểm thử phần mềm, không là PHM hoặc kết quả nghiên cứu.** Không dùng thời gian fixture để dự toán huấn luyện PHM.
 
