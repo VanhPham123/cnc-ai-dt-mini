@@ -60,10 +60,10 @@ Không chứa PHM thô/archive3,33GB, `.venv`1,7GB, khóa đăng nhập hoặc Z
 
 ```bash
 .venv/bin/python scripts/cnc.py download
-.venv/bin/python scripts/cnc.py prepare
+.venv/bin/python scripts/cnc.py prepare --output data/derived-reaudit
 ```
 
-Downloader hỗ trợ tiếp tục tải và kiểm kích thước/MD5/ZIP. Đối chiếu SHA256 archive **6f0c7118770c73685861ecf6551baa07db5336f5d5c37f4d60083828f41d823a**. Nếu nguồn không còn tải được, báo rõ; không thay bằng dữ liệu giả. Chưa tải raw vẫn xem được thành phẩm và dùng cache.
+Giữ nguyên `data/derived` đã đóng băng; thư mục `derived-reaudit` chỉ dành cho audit lại, không tự đổi model sang cache khác. Downloader hỗ trợ tiếp tục tải và kiểm kích thước/MD5/ZIP. Đối chiếu SHA256 archive **6f0c7118770c73685861ecf6551baa07db5336f5d5c37f4d60083828f41d823a**. Nếu nguồn không còn tải được, báo rõ; không thay bằng dữ liệu giả. Chưa tải raw vẫn xem được thành phẩm và dùng cache.
 
 ## Khôi phục lịch sử Git khi cần sửa mã
 

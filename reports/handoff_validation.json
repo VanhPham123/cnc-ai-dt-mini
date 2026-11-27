@@ -1,0 +1,38 @@
+{
+  "verified_at_utc": "2026-11-27T05:23:41.896806+00:00",
+  "kind": "handoff_restore_validation",
+  "new_training": false,
+  "raw_data_required_for_these_checks": false,
+  "file_integrity": {
+    "file_checks": 168,
+    "all_sha256_match": true,
+    "pdf_documents_verified": 2,
+    "pdf_documents_restored": 2
+  },
+  "frozen_model": {
+    "model_verified": true,
+    "cached_cutters": [
+      "c1",
+      "c4",
+      "c6"
+    ],
+    "first_eligible_cut": 10,
+    "prediction_um": 58.25284194946289,
+    "matches_frozen_prediction": true,
+    "frozen_c6_rmse_um": 69.35761090605608,
+    "training_performed": false,
+    "test_rescored": false
+  },
+  "regenerated_html_identical_to_latest": true,
+  "latest_html_sha256": "95331b9590814b1739b047ab50b5f8f3471fe67405a15aaa223f1d3e6d843743",
+  "pdf_restore_byte_identical": true,
+  "full_git_bundle_cloned_without_network": true,
+  "shell_script_syntax_passed": true,
+  "installation_test": "Existing locked environment used to verify extracted code; dependency installation on a new account requires network and was not repeated.",
+  "product_tests_previously_passed": 74,
+  "product_test_evidence": "reports/software_tests.xml",
+  "raw_data_included": false,
+  "venv_included": false,
+  "credentials_included": false,
+  "size_target_bytes": 33554432
+}
