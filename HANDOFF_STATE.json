@@ -1,0 +1,93 @@
+{
+  "handoff_date_local": "2026-11-27",
+  "timezone": "Asia/Bangkok",
+  "repository": "VanhPham123/cnc-ai-dt-mini",
+  "branch": "feature/light-synced-replay",
+  "product_commit": "934d19e0f7da571a462b3411d276f4e7d46b1377",
+  "language": "vi",
+  "latest_html": "artifacts/cnc3d-light-synced.html",
+  "context": "01_BOI_CANH_TIEP_TUC.md",
+  "start_here": "00_BAT_DAU.md",
+  "current_request": "Package all completed work for another ChatGPT account; no new feature or training requested",
+  "milestone_software_tests_passed": 74,
+  "data": {
+    "kind": "PHM2010",
+    "split": {
+      "train": [
+        "c1"
+      ],
+      "validation": [
+        "c4"
+      ],
+      "test": [
+        "c6"
+      ]
+    },
+    "feature_count": 49,
+    "window_cuts": 10,
+    "raw_included": false,
+    "feature_cache_included": true,
+    "archive_bytes": 3329224892,
+    "archive_md5": "663f0980b9058a2c83a6bf110054215c",
+    "archive_sha256": "6f0c7118770c73685861ecf6551baa07db5336f5d5c37f4d60083828f41d823a",
+    "mirror_url": "https://filedn.eu/loXpIrTnEJNpqcMnQVXex9m/PhmDatasets/2010%20PHM%20CNC%20MILLING/PHM10_train.zip",
+    "fingerprint": "2cc61993f08ff092f2a70494dc816b121a20b15c00d8c479e3ecccaeb9aa80c1",
+    "target": "mean wear of three flutes, µm",
+    "paper_aj_raw_available": false
+  },
+  "frozen": {
+    "selected_candidate": "medium",
+    "checkpoint_sha256": "99c4b749a81639183bd0d30fa000fc23f4b39f62575e1b9ff77cf27e7d4511ff",
+    "predictions_sha256": "68ba769a083cbde1ec284a3f19f8c5591bf54270f2adabb8f11e5df0eb4d186d",
+    "metrics": {
+      "constant": {
+        "n_samples": 306,
+        "mae_um": 31.87608346944061,
+        "rmse_um": 44.314570475923624,
+        "negative_predictions": 0,
+        "inference_ms_median": 0.011347000054229284,
+        "inference_ms_p95": 0.013282250051815936
+      },
+      "ridge": {
+        "n_samples": 306,
+        "mae_um": 5.766599792235787,
+        "rmse_um": 7.500928082090053,
+        "negative_predictions": 0,
+        "inference_ms_median": 0.014340999996420578,
+        "inference_ms_p95": 0.01741824996770447
+      },
+      "lstm": {
+        "n_samples": 306,
+        "mae_um": 44.441882003137934,
+        "rmse_um": 69.35761090605608,
+        "negative_predictions": 0,
+        "inference_ms_median": 0.2168729999993957,
+        "inference_ms_p95": 0.2642734998516971
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.5",
+    "cpu_only": true,
+    "install_script": "bash scripts/cloud_install.sh",
+    "public_domains_needed": [
+      "pypi.org",
+      "files.pythonhosted.org",
+      "download.pytorch.org"
+    ],
+    "optional_raw_data_domain": "filedn.eu",
+    "no_credentials_included": true
+  },
+  "provenance": {
+    "original_phm": "https://phmsociety.org/phm_competition/2010-phm-society-conference-data-challenge/",
+    "paper_doi": "10.1007/s10845-025-02606-4"
+  },
+  "core_sha256": {
+    "src/cncdt/common.py": "a5853e1bdb1b5c4fa2ea4e3a040d4a5dbf9db1e141812fd8b7e8ef65023192f5",
+    "src/cncdt/training.py": "eebd3e4f690b1459d02990963b7469d28c2b87e39c458b3d2f6dde6e6408d03a",
+    "src/cncdt/model.py": "bcba672ceb21f79fe2089f528381e28b9a01cc5045256637c7eb62840035f322",
+    "src/cncdt/features.py": "4aa68fb379350a6a8b42ca4e70e3e380714c175a595b18304331ee17826c2603"
+  }
+}

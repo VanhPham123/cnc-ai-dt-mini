@@ -74,3 +74,9 @@ Mở HTML offline để trình diễn; xem README để khôi phục UI Python t
 - 74tests đạt (8.89s); native Chromium kiểm theme sáng, play/pause đồng bộ, seek tiến/lùi, đổi tốc độ, kết thúc cut315, thay phôi/reset, viewport600px không tràn ngang. Không lỗiJS/request ngoài. reports/light_sync_validation.json; ảnh artifacts/preview/light-synced.png.
 - Đã xuất artifacts/cnc3d-light-synced.html; lệnh `.venv/bin/python scripts/export_3d.py --output artifacts/cnc3d-light-synced.html --overwrite`. Manifest cạnh HTML lưu SHA256. Xuất ZIP khôi phục mới artifacts/cnc-light-synced-project.zip theo README; không ghi đè gói mốc trước.
 - Push mốc M9 thành công: 84d823cca2531f64752e4d53f44aaad6e986c252; đã đối chiếu git ls-remote nhánh feature/light-synced-replay. Bản ghi xác minh được lưu trong commit tài liệu theo sau.
+
+
+## M10 — bàn giao sang tài khoản khác (27/11/2026)
+- Nhiệm vụ: một ZIP chứa công việc/bối cảnh để không cần kể lại yêu cầu. Bổ sung 00_BAT_DAU.md, 01_BOI_CANH_TIEP_TUC.md, HANDOFF_STATE.json, verify_handoff.py, restore_handoff.sh và export_handoff.py.
+- Gói mới giữ mã hiện tại, PDF/đặc tả, tất cả checkpoint best/last, cache C1/C4/C6, predictions/replay/comparison, HTML/ảnh/log và Git bundle các nhánh. Không kèm raw3.33GB/9.37GB hoặc .venv1.7GB/khóa; có URL/checksum để tải lại, cache đủ dùng mô hình và HTML. Không lồng các ZIP cũ bị trùng.
+- File đích artifacts/CNC_AI_DT_HANDOFF_2026-11-27.zip; xem báo cáo xác minh bàn giao đi kèm. Không thay mô hình hoặc huấn luyện mới.
