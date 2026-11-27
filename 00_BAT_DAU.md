@@ -31,7 +31,7 @@ python3 scripts/verify_handoff.py
 bash scripts/restore_handoff.sh
 ```
 
-Script thứ hai kiểm gói, cài `.venv` từ lock rồi xác minh cache/mô hình/kết quả đóng băng. Cần mạng để cài thư viện, không tự tải PHM hoặc huấn luyện. Nếu phiên bản trong lock không còn cài được, báo lỗi cụ thể; không bỏ kiểm tra phiên bản/checksum để ép chạy. Bản HTML vẫn mở độc lập.
+Lệnh kiểm gói đầu tiên cũng tự khôi phục hai PDF từ Git bundle vào `references/`, không cần mạng; cần có Git và Python. PDF được lưu một lần trong bundle để ZIP dưới32MiB, thuận tiện chuyển tài khoản. Script thứ hai kiểm gói, cài `.venv` từ lock rồi xác minh cache/mô hình/kết quả đóng băng. Cần mạng để cài thư viện, không tự tải PHM hoặc huấn luyện. Nếu phiên bản trong lock không còn cài được, báo lỗi cụ thể; không bỏ kiểm tra phiên bản/checksum để ép chạy. Bản HTML vẫn mở độc lập.
 
 Sau đó có thể tái tạo HTML mà không có dữ liệu thô:
 
@@ -45,7 +45,7 @@ Chọn tên output mới, tránh ghi đè thành phẩm. Cache đủ cho suy lu�
 
 ## Có gì trong một ZIP này?
 
-- Toàn bộ mã hiện tại, dependency lock, tài liệu/PDF, cấu hình, báo cáo, kiểm thử.
+- Toàn bộ mã hiện tại, dependency lock, tài liệu/PDF, cấu hình, báo cáo, kiểm thử. Hai PDF đầy đủ nằm trong Git bundle và được tự giải ra khi chạy kiểm gói.
 - Mô hình best/last, scaler, baseline, selection, lịch sử huấn luyện và kết quả đánh giá/replay.
 - Cache C1/C4/C6 đã kiểm hash, đủ tái sử dụng mô hình; provenance/nhãn tham chiếu đã lưu.
 - Các phiên bản HTML, ảnh giao diện, bảng so sánh và nhật ký hiện còn trong workspace.

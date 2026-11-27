@@ -5,6 +5,8 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import subprocess
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,7 +20,32 @@ def file_checks():
             raise ValueError(f"Tệp thiếu hoặc symlink: {relative}")
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
             raise ValueError(f"SHA256 không khớp: {relative}")
-    return {"file_checks": len(manifest["files"]), "all_sha256_match": True}
+    documents = manifest.get("documents_in_git_bundle", {})
+    missing = []
+    for relative, expected in documents.items():
+        path = (ROOT / relative).resolve()
+        path.relative_to(ROOT)
+        if path.exists():
+            if path.is_symlink() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                raise ValueError(f"PDF đã đổi: {relative}")
+        else:
+            missing.append(relative)
+    if missing:
+        with tempfile.TemporaryDirectory(prefix="cnc-pdf-restore-") as temporary:
+            checkout = Path(temporary) / "history"
+            subprocess.run(["git", "clone", "--quiet", "--no-checkout",
+                            str(ROOT / "artifacts/handoff-history/repository.bundle"),
+                            str(checkout)], check=True)
+            for relative in missing:
+                data = subprocess.check_output(["git", "-C", str(checkout), "show",
+                    manifest["packaged_commit"] + ":" + relative])
+                if hashlib.sha256(data).hexdigest() != documents[relative]:
+                    raise ValueError(f"PDF trong lịch sử không khớp: {relative}")
+                path = ROOT / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+    return {"file_checks": len(manifest["files"]), "all_sha256_match": True,
+            "pdf_documents_verified": len(documents), "pdf_documents_restored": len(missing)}
 
 
 def model_checks():

@@ -77,6 +77,13 @@ def main():
         if path.is_file() and (path.suffix == ".html" or path.name.endswith(".manifest.json")
                                and path.with_name(path.name.replace(".manifest.json", ".html")).exists()):
             files.add(str(path.relative_to(ROOT)))
+    # These immutable PDFs already exist in the complete Git bundle. Store
+    # their bytes once; verify_handoff expands them automatically, without network.
+    documents = {}
+    for name in ("references/Ban_dich_va_giai_thich_AI_DT_mon_dao.pdf",
+                 "references/Original_Springer_AI_DT.pdf"):
+        documents[name] = digest(ROOT / name)
+        files.remove(name)
     checksums = {}
     for name in sorted(files):
         path = ROOT / name
@@ -85,7 +92,8 @@ def main():
         checksums[name] = digest(path)
     contents = {"created_at_utc": datetime.now(timezone.utc).isoformat(),
                 "repository": "VanhPham123/cnc-ai-dt-mini", **refs,
-                "files": checksums, "raw_data_included": False,
+                "files": checksums, "documents_in_git_bundle": documents,
+                "raw_data_included": False,
                 "omitted": ["PHM raw CSV/extracted archive (about 9.37 GB)",
                             "PHM10_train.zip (3,329,224,892 bytes): source/checksums included",
                             ".venv and package caches: reinstall using lock",
@@ -106,6 +114,8 @@ def main():
                 raise ValueError("ZIP CRC failed")
             if len(archive.namelist()) != len(files) + 1:
                 raise ValueError("Unexpected ZIP inventory")
+        if temporary.stat().st_size > 32 * 1024 * 1024:
+            raise ValueError("Handoff exceeds the 32 MiB transfer target.")
         os.replace(temporary, target)
     except Exception:
         temporary.unlink(missing_ok=True)
